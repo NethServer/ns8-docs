@@ -147,13 +147,3 @@ To refresh disk data immediately, run on the node:
 If the leader node is switched, Grafana will be accessible on the new leader node but dashboard customizations will be lost.
 
 :::
-
-## Access Prometheus web interface
-
-The Prometheus web interface is not exposed to the public network. It listens only on the leader node, at `127.0.0.1:9091`.
-
-If you need to troubleshoot the Prometheus configuration, open an SSH tunnel to the leader node, browse `http://127.0.0.1:9091` and log in with the user `metrics` and the password above:
-
-    ssh -L 9091:127.0.0.1:9091 root@<leader-node>
-
-For other options, see the [metrics module README](https://github.com/NethServer/ns8-metrics#prometheus-web-interface-debug).
