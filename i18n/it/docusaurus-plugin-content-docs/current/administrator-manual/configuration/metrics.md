@@ -46,10 +46,6 @@ Puoi comunque configurare l'invio degli avvisi a indirizzi email personalizzati.
 
 Gli avvisi sono visibili anche dal menu `Alerting` di Grafana. Vedi [Dashboard di Grafana](#grafana_access-section).
 
-Prometheus e Alertmanager sono in ascolto solo sul nodo leader, agli indirizzi `127.0.0.1:9091` e `127.0.0.1:9093`, e richiedono una password. Per interrogarli direttamente, ad esempio durante la risoluzione di un problema, usa l'utente `metrics` e la password salvata nel modulo, mostrata da questo comando da eseguire sul nodo leader:
-
-    runagent -m metrics1 cat basic_auth.json
-
 ### Notifiche degli avvisi {#alerts_notifications-section}
 
 Le notifiche email possono essere inviate agli utenti quando un avviso viene attivato o risolto.
