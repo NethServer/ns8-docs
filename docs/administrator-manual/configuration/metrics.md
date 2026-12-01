@@ -46,10 +46,6 @@ Still, you can configure the alerts to be sent to custom email addresses.
 
 Alerts are also visible from the Grafana `Alerting` menu. See [Grafana dashboards](#grafana_access-section).
 
-Prometheus and Alertmanager listen only on the leader node, at `127.0.0.1:9091` and `127.0.0.1:9093`, and ask for a password. To query them directly, for example while troubleshooting, use the user `metrics` and the password stored in the module, shown by this command run on the leader node:
-
-    runagent -m metrics1 cat basic_auth.json
-
 ### Alerts notifications {#alerts_notifications-section}
 
 Mail notifications can be sent to users when an alert is fired or resolved.
