@@ -147,13 +147,3 @@ Per aggiornare subito i dati del disco, esegui sul nodo:
 Se cambia il nodo leader, Grafana sarà accessibile sul nuovo nodo leader ma le personalizzazioni delle dashboard andranno perse.
 
 :::
-
-## Accesso all'interfaccia web di Prometheus
-
-L'interfaccia web di Prometheus non è esposta alla rete pubblica. È in ascolto solo sul nodo leader, all'indirizzo `127.0.0.1:9091`.
-
-Se devi risolvere problemi nella configurazione di Prometheus, apri un tunnel SSH verso il nodo leader, visita `http://127.0.0.1:9091` e accedi con l'utente `metrics` e la password indicata sopra:
-
-    ssh -L 9091:127.0.0.1:9091 root@<leader-node>
-
-Per altre opzioni, vedi il [README del modulo metrics](https://github.com/NethServer/ns8-metrics#prometheus-web-interface-debug).
