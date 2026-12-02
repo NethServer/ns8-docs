@@ -190,7 +190,7 @@ The move has two steps.
 
     The command stops the application, copies the last changes, switches the volume to the new location, and starts the application again. Run it right after a copy step, so the last copy, and the downtime, are short.
 
-The target is one of the base paths printed by `volumectl list-base-paths`. To move a volume back to the root disk, use `--target /`.
+The target is one of the base paths printed by `volumectl list-base-paths`. To move a volume back to the default disk, use the mountpoint of the disk that holds `/home`: usually `/`, or `/home` if it is a separate partition. Print it with `findmnt --target /home --output TARGET --noheadings`.
 
 Both steps check that the target disk has enough free space. The data is copied with its ownership, permissions, ACLs, extended attributes, and SELinux labels.
 
@@ -202,7 +202,7 @@ Until you run the second step, the original volume is not changed. To cancel the
 
     rm -rf /srv/disk0/mattermost1/postgres-data
 
-When the target is the root disk, the copy is under the home directory of the application, for example `/home/mattermost1/.local/share/volumectl-staging/postgres-data`.
+When the target is the default disk, the copy is under the home directory of the application, for example `/home/mattermost1/.local/share/volumectl-staging/postgres-data`.
 
 ## SSD space reclamation {#fstrim-periodic}
 

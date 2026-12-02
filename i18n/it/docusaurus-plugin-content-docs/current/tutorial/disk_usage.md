@@ -190,7 +190,7 @@ Lo spostamento avviene in due passaggi.
 
     Il comando arresta l'applicazione, copia le ultime modifiche, sposta il volume nella nuova posizione e avvia di nuovo l'applicazione. Eseguilo subito dopo un passaggio di copia, in modo che l'ultima copia, e quindi il fermo dell'applicazione, siano brevi.
 
-La destinazione è uno dei percorsi base mostrati da `volumectl list-base-paths`. Per riportare un volume sul disco root, usa `--target /`.
+La destinazione è uno dei percorsi base mostrati da `volumectl list-base-paths`. Per riportare un volume sul disco predefinito, usa il punto di mount del disco che contiene `/home`: di solito `/`, oppure `/home` se è una partizione separata. Mostralo con `findmnt --target /home --output TARGET --noheadings`.
 
 Entrambi i passaggi verificano che il disco di destinazione abbia spazio libero sufficiente. I dati vengono copiati mantenendo proprietario, permessi, ACL, attributi estesi ed etichette SELinux.
 
@@ -202,7 +202,7 @@ Finché non esegui il secondo passaggio, il volume originale non viene modificat
 
     rm -rf /srv/disk0/mattermost1/postgres-data
 
-Quando la destinazione è il disco root, la copia si trova nella home directory dell'applicazione, ad esempio `/home/mattermost1/.local/share/volumectl-staging/postgres-data`.
+Quando la destinazione è il disco predefinito, la copia si trova nella home directory dell'applicazione, ad esempio `/home/mattermost1/.local/share/volumectl-staging/postgres-data`.
 
 ## Recupero dello spazio SSD {#fstrim-periodic}
 
