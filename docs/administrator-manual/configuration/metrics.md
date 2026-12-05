@@ -147,13 +147,3 @@ To refresh disk data immediately, run on the node:
 If the leader node is switched, Grafana will be accessible on the new leader node but dashboard customizations will be lost.
 
 :::
-
-## Access Prometheus web interface
-
-By default, Prometheus web interface is not exposed to the public network.
-
-If you need to troubleshoot the Prometheus configuration, you can enable it on `https://<leader-node>/prometheus`. As for Grafana, you will need to authenticate with cluster admin credentials.
-
-To enable Prometheus web interface access, run the following command on the leader node:
-
-    api-cli run module/metrics1/configure-module --data '{"prometheus_path": "prometheus", "grafana_path": "grafana"}'

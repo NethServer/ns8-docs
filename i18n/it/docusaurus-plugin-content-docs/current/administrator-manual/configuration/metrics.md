@@ -147,13 +147,3 @@ Per aggiornare subito i dati del disco, esegui sul nodo:
 Se cambia il nodo leader, Grafana sarà accessibile sul nuovo nodo leader ma le personalizzazioni delle dashboard andranno perse.
 
 :::
-
-## Accesso all'interfaccia web di Prometheus
-
-Per impostazione predefinita, l'interfaccia web di Prometheus non è esposta alla rete pubblica.
-
-Se devi risolvere problemi nella configurazione di Prometheus, puoi abilitarla su `https://<leader-node>/prometheus`. Come per Grafana, dovrai autenticarti con le credenziali di amministrazione del cluster.
-
-Per abilitare l'accesso all'interfaccia web di Prometheus, esegui il seguente comando sul nodo leader:
-
-    api-cli run module/metrics1/configure-module --data '{"prometheus_path": "prometheus", "grafana_path": "grafana"}'
