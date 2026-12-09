@@ -36,7 +36,7 @@ Il pulsante **See details** apre una vista dettagliata del nodo selezionato.
 - Il pannello `Alerts` elenca gli avvisi attivi del nodo, raccolti ogni minuto. Vedere come configurare le notifiche email in [Alerts](metrics.md#alerts-section).
 - Le sezioni seguenti riassumono l'utilizzo di CPU, carico, memoria e disco. Le metriche vengono raccolte ogni minuto e le medie sono calcolate su un intervallo di due minuti. Per una vista dettagliata delle metriche di sistema raccolte, fare riferimento a [Dashboard di Grafana](metrics.md#grafana_access-section).
 
-### Aggiungere un nodo
+### Aggiungere un nodo {#add-node}
 
 È possibile aggiungere (unire) un nuovo nodo a un cluster esistente come nodo **worker**. Il processo consiste nei seguenti passaggi:
 
