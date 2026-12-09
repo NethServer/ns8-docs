@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.1">
 <title data-rh="true">Post-quantum cryptography | NethServer 8 documentation</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://docs.nethserver.org/pr-preview/pr-310/img/docusaurus-social-card.jpg"><meta data-rh="true" name="twitter:image" content="https://docs.nethserver.org/pr-preview/pr-310/img/docusaurus-social-card.jpg"><meta data-rh="true" property="og:url" content="https://docs.nethserver.org/pr-preview/pr-310/docs/administrator-manual/configuration/post_quantum"><meta data-rh="true" property="og:locale" content="en_US"><meta data-rh="true" property="og:locale:alternate" content="it_IT"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Post-quantum cryptography | NethServer 8 documentation"><meta data-rh="true" name="description" content="post-quantum-cryptography}"><meta data-rh="true" property="og:description" content="post-quantum-cryptography}"><link data-rh="true" rel="icon" href="/pr-preview/pr-310/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://docs.nethserver.org/pr-preview/pr-310/docs/administrator-manual/configuration/post_quantum"><link data-rh="true" rel="alternate" href="https://docs.nethserver.org/pr-preview/pr-310/docs/administrator-manual/configuration/post_quantum" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://docs.nethserver.org/pr-preview/pr-310/it/docs/administrator-manual/configuration/post_quantum" hreflang="it-IT"><link data-rh="true" rel="alternate" href="https://docs.nethserver.org/pr-preview/pr-310/docs/administrator-manual/configuration/post_quantum" hreflang="x-default"><link data-rh="true" rel="preconnect" href="https://SVYGK2UNEY-dsn.algolia.net" crossorigin="anonymous"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Post-quantum cryptography","item":"https://docs.nethserver.org/pr-preview/pr-310/docs/administrator-manual/configuration/post_quantum"}]}</script><link rel="search" type="application/opensearchdescription+xml" title="NethServer 8 documentation" href="/pr-preview/pr-310/opensearch.xml"><link rel="stylesheet" href="/pr-preview/pr-310/assets/css/styles.c61e80aa.css">
-<script src="/pr-preview/pr-310/assets/js/runtime~main.3c914d62.js" defer="defer"></script>
+<script src="/pr-preview/pr-310/assets/js/runtime~main.3de79dcf.js" defer="defer"></script>
 <script src="/pr-preview/pr-310/assets/js/main.f7ef99f2.js" defer="defer"></script>
 </head>
 <body>
@@ -124,36 +124,58 @@ has no post-quantum key exchange, but a <strong>preshared key</strong> protects 
 recorded traffic.</p>
 <p>A node that <a class="" href="/pr-preview/pr-310/docs/administrator-manual/configuration/cluster#add-node">joins the cluster</a> gets the key
 automatically. Before you add a node or
-<a class="" href="/pr-preview/pr-310/docs/administrator-manual/configuration/cluster#node-promotion-section">promote a node to leader</a>, update every
-node to the latest core version.</p>
+<a class="" href="/pr-preview/pr-310/docs/administrator-manual/configuration/cluster#node-promotion-section">promote a node to leader</a>, update the core
+of the cluster.</p>
 <p>Existing nodes keep working without the key. A node can&#x27;t be removed and
 joined again, so turn the key on with the command below.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="cluster-vpn-existing-nodes">Add the key to existing nodes<a href="#cluster-vpn-existing-nodes" class="hash-link" aria-label="Direct link to Add the key to existing nodes" title="Direct link to Add the key to existing nodes" translate="no">​</a></h3>
 <p>One command on the leader turns the key on for every node at the same time:
 you do not need to go one worker at a time.</p>
 <div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>warning</div><div class="admonitionContent_BuS1"><p>Before you start:</p><ul>
-<li class="">update every node to the latest core version, and make sure every node is
-on. A node with an older core, or switched off, loses the leader;</li>
+<li class="">every node must run the release that includes the cluster VPN key. Go to
+<code>Software Center</code>, open the three-dots menu, select <code>Core applications</code> and
+click <strong>Update core</strong>: it updates every node. The same page shows the core
+version of each node;</li>
+<li class="">make sure every node is on. A node with an older core, or switched off,
+loses the leader and does not come back by itself: see the recovery below;</li>
 <li class="">make sure you can log in with SSH to every node on its public address, to
 repair a node if needed;</li>
-<li class="">choose a quiet moment: the VPN stops for a few seconds.</li>
+<li class="">choose a quiet moment: the VPN can stop for a few seconds.</li>
 </ul><p>Never print or share the key: do not show the file <code>/etc/nethserver/wg0.psk</code>,
 and do not paste the output of <code>wg showconf</code> in tickets or chats.</p></div></div>
 <ol>
 <li class="">
-<p>On the leader, run:</p>
+<p>On the leader, run this command. It prints nothing.</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">runagent -m cluster python3 - &lt;&lt;&#x27;EOF&#x27;</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">import json, time, agent, cluster.vpn</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">rdb = agent.redis_connect(privileged=True)</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">cluster.vpn.ensure_psk(rdb)</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">for vpn_key in rdb.scan_iter(&#x27;node/*/vpn&#x27;):</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    rdb.hset(vpn_key, &#x27;psk&#x27;, &#x27;1&#x27;)</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">time.sleep(5)  # let the workers&#x27; Redis copies catch up</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">rdb.publish(&#x27;cluster/event/vpn-changed&#x27;, json.dumps({}))</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">EOF</span><br></div></code></pre></div></div>
 </li>
 <li class="">
-<p>Wait about 30 seconds, then check on the leader. Each worker must show
+<p>Wait about 30 seconds, then check on the leader. Each line starts with the
+VPN address of a worker, for example <code>10.5.4.2/32</code>. Each worker must show
 <code>key set</code> and a handshake a few seconds old:</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">wg show wg0 dump | awk -v now=&quot;$(date +%s)&quot; &#x27;NR &gt; 1 {print $1, ($2 == &quot;(none)&quot; ? &quot;no key&quot; : &quot;key set&quot;), &quot;handshake&quot;, (now - $5) &quot;s ago&quot;}&#x27;</span><br></div></code></pre></div></div>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">wg show wg0 dump | awk -v now=&quot;$(date +%s)&quot; &#x27;NR &gt; 1 {print $4, ($2 == &quot;(none)&quot; ? &quot;no key&quot; : &quot;key set&quot;), &quot;handshake&quot;, ($5 == 0 ? &quot;never&quot; : (now - $5) &quot;s ago&quot;)}&#x27;</span><br></div></code></pre></div></div>
 </li>
 </ol>
 <p>The key stays after a reboot.</p>
-<p>If a worker stays cut off, log in to it on its public address and run
-<code>apply-vpn-routes</code>. If the link does not come back, undo the change for the
-whole cluster, then try again when every node is on and up to date:</p>
+<p>If a worker stays cut off, for example because it was off during the change,
+its copy of the cluster database is old. Let it connect once without the key:</p>
+<ol>
+<li class="">
+<p>On the worker, print its VPN public key:</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">wg show wg0 public-key</span><br></div></code></pre></div></div>
+</li>
+<li class="">
+<p>On the leader, remove the key for that worker only. Replace <code>WORKER_KEY</code>
+with the output of step 1:</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">wg set wg0 peer WORKER_KEY preshared-key /dev/null</span><br></div></code></pre></div></div>
+</li>
+<li class="">
+<p>On the worker, wait about 30 seconds, then run <code>apply-vpn-routes</code>.</p>
+</li>
+<li class="">
+<p>On the leader, run <code>apply-vpn-routes</code>.</p>
+</li>
+</ol>
+<p>If the link still does not come back, undo the change for the whole cluster:</p>
 <ol>
 <li class="">
 <p>On the leader:</p>
@@ -165,7 +187,8 @@ whole cluster, then try again when every node is on and up to date:</p>
 </li>
 </ol>
 <p>Run both parts. The worker command alone lasts only until the next routes
-update, because the worker is still marked to use the key.</p>
+update, because the worker is still marked to use the key. The key stays
+saved: it is used again if you turn it back on.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="check-key-exchange">Check the key exchange<a href="#check-key-exchange" class="hash-link" aria-label="Direct link to Check the key exchange" title="Direct link to Check the key exchange" translate="no">​</a></h2>
 <p>From a computer with OpenSSL 3.5 or later, check the web interface and the mail
 ports. The output must show <code>X25519MLKEM768</code>. If it shows nothing, the server
