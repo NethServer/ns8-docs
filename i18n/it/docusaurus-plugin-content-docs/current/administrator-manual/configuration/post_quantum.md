@@ -128,6 +128,7 @@ momento: non serve procedere un worker alla volta.
 Prima di iniziare:
 
 <!-- TODO(ns8-core#1441): check the core release that includes the cluster VPN key before merging -->
+<!-- NOTE(ns8-core#1441): the command turns the key on for every node, also for nodes that are off or on an older core, which then need the recovery below. If the core one day skips those nodes and lists them, drop the recovery and say "run the command again when the node is back" -->
 
 - ogni nodo deve avere la release che include la chiave della VPN del cluster.
   Vai in `Software Center`, apri il menu a tre punti, seleziona
