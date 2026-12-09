@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.1">
 <title data-rh="true">Crittografia post-quantistica | NethServer 8 documentation</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://docs.nethserver.org/pr-preview/pr-310/it/img/docusaurus-social-card.jpg"><meta data-rh="true" name="twitter:image" content="https://docs.nethserver.org/pr-preview/pr-310/it/img/docusaurus-social-card.jpg"><meta data-rh="true" property="og:url" content="https://docs.nethserver.org/pr-preview/pr-310/it/docs/administrator-manual/configuration/post_quantum"><meta data-rh="true" property="og:locale" content="it_IT"><meta data-rh="true" property="og:locale:alternate" content="en_US"><meta data-rh="true" name="docusaurus_locale" content="it"><meta data-rh="true" name="docsearch:language" content="it"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Crittografia post-quantistica | NethServer 8 documentation"><meta data-rh="true" name="description" content="post-quantum-cryptography}"><meta data-rh="true" property="og:description" content="post-quantum-cryptography}"><link data-rh="true" rel="icon" href="/pr-preview/pr-310/it/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://docs.nethserver.org/pr-preview/pr-310/it/docs/administrator-manual/configuration/post_quantum"><link data-rh="true" rel="alternate" href="https://docs.nethserver.org/pr-preview/pr-310/docs/administrator-manual/configuration/post_quantum" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://docs.nethserver.org/pr-preview/pr-310/it/docs/administrator-manual/configuration/post_quantum" hreflang="it-IT"><link data-rh="true" rel="alternate" href="https://docs.nethserver.org/pr-preview/pr-310/docs/administrator-manual/configuration/post_quantum" hreflang="x-default"><link data-rh="true" rel="preconnect" href="https://SVYGK2UNEY-dsn.algolia.net" crossorigin="anonymous"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Crittografia post-quantistica","item":"https://docs.nethserver.org/pr-preview/pr-310/it/docs/administrator-manual/configuration/post_quantum"}]}</script><link rel="search" type="application/opensearchdescription+xml" title="NethServer 8 documentation" href="/pr-preview/pr-310/it/opensearch.xml"><link rel="stylesheet" href="/pr-preview/pr-310/it/assets/css/styles.c61e80aa.css">
-<script src="/pr-preview/pr-310/it/assets/js/runtime~main.b07ce936.js" defer="defer"></script>
+<script src="/pr-preview/pr-310/it/assets/js/runtime~main.f3c4a241.js" defer="defer"></script>
 <script src="/pr-preview/pr-310/it/assets/js/main.fe21ba4b.js" defer="defer"></script>
 </head>
 <body>
@@ -12,36 +12,29 @@
 <symbol id="theme-svg-external-link" viewBox="0 0 24 24"><path fill="currentColor" d="M21 13v10h-21v-19h12v2h-10v15h17v-8h2zm3-12h-10.988l4.035 4-6.977 7.07 2.828 2.828 6.977-7.07 4.125 4.172v-11z"/></symbol>
 </defs></svg>
 <script>!function(){var t=function(){try{return new URLSearchParams(window.location.search).get("docusaurus-theme")}catch(t){}}()||function(){try{return window.localStorage.getItem("theme")}catch(t){}}();document.documentElement.setAttribute("data-theme",t||"light"),document.documentElement.setAttribute("data-theme-choice",t||"light")}(),function(){try{const c=new URLSearchParams(window.location.search).entries();for(var[t,e]of c)if(t.startsWith("docusaurus-data-")){var a=t.replace("docusaurus-data-","data-");document.documentElement.setAttribute(a,e)}}catch(t){}}()</script><div id="__docusaurus"><link rel="preload" as="image" href="/pr-preview/pr-310/it/img/logo.svg"><div role="region" aria-label="Passa al contenuto principale"><a class="skipToContent_fXgn" href="#__docusaurus_skipToContent_fallback">Passa al contenuto principale</a></div><nav aria-label="Principale" class="theme-layout-navbar navbar navbar--fixed-top"><div class="navbar__inner"><div class="theme-layout-navbar-left navbar__items"><button aria-label="Attiva/disattiva la barra di navigazione" aria-expanded="false" class="navbar__toggle clean-btn" type="button"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-miterlimit="10" stroke-width="2" d="M4 7h22M4 15h22M4 23h22"></path></svg></button><a class="navbar__brand" href="/pr-preview/pr-310/it/"><div class="navbar__logo"><img src="/pr-preview/pr-310/it/img/logo.svg" alt="NethServer 8" class="themedComponent_mlkZ themedComponent--light_NVdE"><img src="/pr-preview/pr-310/it/img/logo.svg" alt="NethServer 8" class="themedComponent_mlkZ themedComponent--dark_xIcU"></div><b class="navbar__title text--truncate"></b></a><a aria-current="page" class="navbar__item navbar__link navbar__link--active" href="/pr-preview/pr-310/it/docs/administrator-manual">Manuale dell&#x27;amministratore</a><a class="navbar__item navbar__link" href="/pr-preview/pr-310/it/docs/user-manual">Manuale utente</a><a class="navbar__item navbar__link" href="/pr-preview/pr-310/it/docs/tutorial">Tutorial</a></div><div class="theme-layout-navbar-right navbar__items navbar__items--right"><div class="navbar__item dropdown dropdown--hoverable dropdown--right"><a href="#" aria-haspopup="true" aria-expanded="false" role="button" class="navbar__link"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" class="iconLanguage_nlXk"><path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"></path></svg>Italian</a><ul class="dropdown__menu"><li><a href="/pr-preview/pr-310/docs/administrator-manual/configuration/post_quantum" target="_self" rel="noopener noreferrer" class="dropdown__link" lang="en-US">English</a></li><li><a href="/pr-preview/pr-310/it/docs/administrator-manual/configuration/post_quantum" target="_self" rel="noopener noreferrer" class="dropdown__link dropdown__link--active" lang="it-IT">Italian</a></li></ul></div><a href="https://github.com/NethServer/ns8-docs" target="_blank" rel="noopener noreferrer" class="navbar__item navbar__link">GitHub<svg width="13.5" height="13.5" aria-label="(si apre in una nuova scheda)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a><div class="toggle_vylO colorModeToggle_DEke"><button class="clean-btn toggleButton_gllP toggleButtonDisabled_aARS" type="button" disabled="" title="modalità di sistema" aria-label="Passa dalla modalità scura a quella chiara (attualmente modalità di sistema)"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP lightToggleIcon_pyhR"><path fill="currentColor" d="M12,9c1.65,0,3,1.35,3,3s-1.35,3-3,3s-3-1.35-3-3S10.35,9,12,9 M12,7c-2.76,0-5,2.24-5,5s2.24,5,5,5s5-2.24,5-5 S14.76,7,12,7L12,7z M2,13l2,0c0.55,0,1-0.45,1-1s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S1.45,13,2,13z M20,13l2,0c0.55,0,1-0.45,1-1 s-0.45-1-1-1l-2,0c-0.55,0-1,0.45-1,1S19.45,13,20,13z M11,2v2c0,0.55,0.45,1,1,1s1-0.45,1-1V2c0-0.55-0.45-1-1-1S11,1.45,11,2z M11,20v2c0,0.55,0.45,1,1,1s1-0.45,1-1v-2c0-0.55-0.45-1-1-1C11.45,19,11,19.45,11,20z M5.99,4.58c-0.39-0.39-1.03-0.39-1.41,0 c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0s0.39-1.03,0-1.41L5.99,4.58z M18.36,16.95 c-0.39-0.39-1.03-0.39-1.41,0c-0.39,0.39-0.39,1.03,0,1.41l1.06,1.06c0.39,0.39,1.03,0.39,1.41,0c0.39-0.39,0.39-1.03,0-1.41 L18.36,16.95z M19.42,5.99c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06c-0.39,0.39-0.39,1.03,0,1.41 s1.03,0.39,1.41,0L19.42,5.99z M7.05,18.36c0.39-0.39,0.39-1.03,0-1.41c-0.39-0.39-1.03-0.39-1.41,0l-1.06,1.06 c-0.39,0.39-0.39,1.03,0,1.41s1.03,0.39,1.41,0L7.05,18.36z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP darkToggleIcon_wfgR"><path fill="currentColor" d="M9.37,5.51C9.19,6.15,9.1,6.82,9.1,7.5c0,4.08,3.32,7.4,7.4,7.4c0.68,0,1.35-0.09,1.99-0.27C17.45,17.19,14.93,19,12,19 c-3.86,0-7-3.14-7-7C5,9.07,6.81,6.55,9.37,5.51z M12,3c-4.97,0-9,4.03-9,9s4.03,9,9,9s9-4.03,9-9c0-0.46-0.04-0.92-0.1-1.36 c-0.98,1.37-2.58,2.26-4.4,2.26c-2.98,0-5.4-2.42-5.4-5.4c0-1.81,0.89-3.42,2.26-4.4C12.92,3.04,12.46,3,12,3L12,3z"></path></svg><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" class="toggleIcon_g3eP systemToggleIcon_QzmC"><path fill="currentColor" d="m12 21c4.971 0 9-4.029 9-9s-4.029-9-9-9-9 4.029-9 9 4.029 9 9 9zm4.95-13.95c1.313 1.313 2.05 3.093 2.05 4.95s-0.738 3.637-2.05 4.95c-1.313 1.313-3.093 2.05-4.95 2.05v-14c1.857 0 3.637 0.737 4.95 2.05z"></path></svg></button></div><div class="navbarSearchContainer_Bca1"><button type="button" class="DocSearch DocSearch-Button" aria-label="Cerca (Meta+k)" aria-keyshortcuts="Meta+k"><span class="DocSearch-Button-Container"><svg width="20" height="20" class="DocSearch-Search-Icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8" stroke="currentColor" fill="none" stroke-width="1.4"></circle><path d="m21 21-4.3-4.3" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="DocSearch-Button-Placeholder">Cerca</span></span><span class="DocSearch-Button-Keys"></span></button></div></div></div><div role="presentation" class="navbar-sidebar__backdrop"></div></nav><div id="__docusaurus_skipToContent_fallback" class="theme-layout-main main-wrapper mainWrapper_z2l0"><div class="docsWrapper_hBAB"><button aria-label="Torna indietro all&#x27;inizio" class="clean-btn theme-back-to-top-button backToTopButton_sjWU" type="button"></button><div class="docRoot_UBD9"><aside class="theme-doc-sidebar-container docSidebarContainer_YfHR"><div class="sidebarViewport_aRkj"><div class="sidebar_njMd"><nav aria-label="Barra laterale dei documenti" class="menu thin-scrollbar menu_SIkG"><ul class="theme-doc-sidebar-menu menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-1 menu__list-item"><a class="menu__link" href="/pr-preview/pr-310/it/docs/administrator-manual"><span title="Manuale dell&#x27;amministratore" class="linkLabel_WmDU">Manuale dell&#x27;amministratore</span></a></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/pr-preview/pr-310/it/docs/administrator-manual/about/introduction"><span title="Informazioni" class="categoryLinkLabel_W154">Informazioni</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/pr-preview/pr-310/it/docs/administrator-manual/installation/system_requirements"><span title="Installazione" class="categoryLinkLabel_W154">Installazione</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret menu__link--active" role="button" aria-expanded="true" href="/pr-preview/pr-310/it/docs/administrator-manual/configuration/cluster"><span title="Configurazione" class="categoryLinkLabel_W154">Configurazione</span></a></div><ul class="menu__list"><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/pr-preview/pr-310/it/docs/administrator-manual/configuration/cluster"><span title="Gestione del cluster" class="linkLabel_WmDU">Gestione del cluster</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/pr-preview/pr-310/it/docs/administrator-manual/configuration/log_server"><span title="Log di sistema" class="linkLabel_WmDU">Log di sistema</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/pr-preview/pr-310/it/docs/administrator-manual/configuration/proxy"><span title="Route HTTP" class="linkLabel_WmDU">Route HTTP</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/pr-preview/pr-310/it/docs/administrator-manual/configuration/certificates"><span title="Certificati TLS" class="linkLabel_WmDU">Certificati TLS</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/pr-preview/pr-310/it/docs/administrator-manual/configuration/backup"><span title="Backup e ripristino" class="linkLabel_WmDU">Backup e ripristino</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/pr-preview/pr-310/it/docs/administrator-manual/configuration/firewall"><span title="Firewall" class="linkLabel_WmDU">Firewall</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/pr-preview/pr-310/it/docs/administrator-manual/configuration/email_notifications"><span title="Notifiche email" class="linkLabel_WmDU">Notifiche email</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link" tabindex="0" href="/pr-preview/pr-310/it/docs/administrator-manual/configuration/metrics"><span title="Metriche e avvisi" class="linkLabel_WmDU">Metriche e avvisi</span></a></li><li class="theme-doc-sidebar-item-link theme-doc-sidebar-item-link-level-2 menu__list-item"><a class="menu__link menu__link--active" aria-current="page" tabindex="0" href="/pr-preview/pr-310/it/docs/administrator-manual/configuration/post_quantum"><span title="Crittografia post-quantistica" class="linkLabel_WmDU">Crittografia post-quantistica</span></a></li></ul></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/pr-preview/pr-310/it/docs/administrator-manual/applications/crowdsec"><span title="Applicazioni" class="categoryLinkLabel_W154">Applicazioni</span></a></div></li><li class="theme-doc-sidebar-item-category theme-doc-sidebar-item-category-level-1 menu__list-item menu__list-item--collapsed"><div class="menu__list-item-collapsible"><a class="categoryLink_byQd menu__link menu__link--sublist menu__link--sublist-caret" role="button" aria-expanded="false" href="/pr-preview/pr-310/it/docs/administrator-manual/nethforge/dokuwiki"><span title="Applicazioni NethForge" class="categoryLinkLabel_W154">Applicazioni NethForge</span></a></div></li></ul></nav></div></div></aside><main class="docMainContainer_TBSr"><div class="container padding-top--md padding-bottom--lg"><div class="row"><div class="col docItemCol_VOVn"><div class="docItemContainer_Djhp"><article><nav class="theme-doc-breadcrumbs breadcrumbsContainer_Z_bl" aria-label="Briciole di pane"><ul class="breadcrumbs"><li class="breadcrumbs__item"><a aria-label="Pagina principale" class="breadcrumbs__link" href="/pr-preview/pr-310/it/"><svg viewBox="0 0 24 24" class="breadcrumbHomeIcon_YNFT"><path d="M10 19v-5h4v5c0 .55.45 1 1 1h3c.55 0 1-.45 1-1v-7h1.7c.46 0 .68-.57.33-.87L12.67 3.6c-.38-.34-.96-.34-1.34 0l-8.36 7.53c-.34.3-.13.87.33.87H5v7c0 .55.45 1 1 1h3c.55 0 1-.45 1-1z" fill="currentColor"></path></svg></a></li><li class="breadcrumbs__item"><span class="breadcrumbs__link">Configurazione</span></li><li class="breadcrumbs__item breadcrumbs__item--active"><span class="breadcrumbs__link">Crittografia post-quantistica</span></li></ul></nav><div class="tocCollapsible_ETCw theme-doc-toc-mobile tocMobile_ITEo"><button type="button" class="clean-btn tocCollapsibleButton_TO0P">Su questa pagina</button></div><div class="theme-doc-markdown markdown"><header><h1>Crittografia post-quantistica</h1></header>
-<p>Un computer quantistico potrebbe un giorno rompere gli algoritmi a chiave
-pubblica usati oggi, come RSA, ECDH ed ECDSA. Il traffico registrato oggi
-potrebbe allora essere decifrato in seguito. Gli algoritmi post-quantistici
-resistono ai computer quantistici. Ora sono standard: ML-KEM per lo scambio di
-chiavi e ML-DSA per le firme.</p>
-<p>NethServer 8 passa agli algoritmi post-quantistici un passo alla volta:</p>
+<p>Un futuro computer quantistico potrebbe rompere gli algoritmi a chiave pubblica
+usati oggi, come RSA ed ECDH. Il traffico registrato oggi potrebbe allora
+essere decifrato. Gli algoritmi post-quantistici resistono a questo attacco.</p>
+<p>NethServer 8 li usa dove il software è pronto, e solo quando li supporta anche
+l&#x27;altra parte, così i client vecchi continuano a funzionare. Gli aggiornamenti
+non cambiano i nodi esistenti: questa pagina spiega cosa cambiare a mano.</p>
+<div class="theme-admonition theme-admonition-note admonition_xJq3 alert alert--secondary"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"></path></svg></span>nota</div><div class="admonitionContent_BuS1"><p>Questa pagina non tratta NethVoice. Vedi la
+<a href="https://docs.nethvoice.com/" target="_blank" rel="noopener noreferrer" class="">documentazione di NethVoice</a>.</p></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-matters-now">Cosa conta oggi<a href="#what-matters-now" class="hash-link" aria-label="Link diretto a Cosa conta oggi" title="Link diretto a Cosa conta oggi" translate="no">​</a></h2>
 <ul>
-<li class="">li supporta dove il software è pronto, e li usa solo quando li supporta anche
-l&#x27;altra parte, così i client più vecchi continuano a funzionare;</li>
-<li class="">i nuovi nodi e le nuove chiavi ricevono le impostazioni predefinite più
-robuste;</li>
-<li class="">un aggiornamento non cambia le impostazioni, le chiavi o i certificati dei
-nodi esistenti, quindi niente smette di funzionare: questa pagina spiega come
-aggiornarli quando sei pronto.</li>
+<li class="">Lo <strong>scambio di chiavi</strong> protegge il traffico. È la parte urgente: il
+traffico registrato può essere decifrato in seguito. Lo scambio di chiavi
+post-quantistico è disponibile ora. È ibrido: <code>X25519MLKEM768</code>, o
+<code>mlkem768x25519-sha256</code> in SSH. Resta sicuro finché regge almeno uno dei suoi
+due algoritmi.</li>
+<li class="">L&#x27;<strong>autenticazione</strong> dimostra chi c&#x27;è dall&#x27;altra parte, con i certificati e
+le chiavi host SSH. Per falsificarla serve un computer quantistico durante la
+connessione, quindi il traffico registrato resta al sicuro. Certificati e
+chiavi host SSH post-quantistici (ML-DSA) non sono ancora disponibili.</li>
 </ul>
-<div class="theme-admonition theme-admonition-note admonition_xJq3 alert alert--secondary"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"></path></svg></span>nota</div><div class="admonitionContent_BuS1"><p>Questa pagina non tratta NethVoice: telefoni e trunk SIP hanno limiti propri.
-Vedi la <a href="https://docs.nethvoice.com/" target="_blank" rel="noopener noreferrer" class="">documentazione di NethVoice</a>.</p></div></div>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="traffic-and-authentication">Traffico e autenticazione<a href="#traffic-and-authentication" class="hash-link" aria-label="Link diretto a Traffico e autenticazione" title="Link diretto a Traffico e autenticazione" translate="no">​</a></h2>
-<p>Ogni connessione cifrata svolge due compiti diversi, con algoritmi diversi:</p>
-<ul>
-<li class="">Lo <strong>scambio di chiavi</strong> protegge il <strong>traffico</strong>. Le due parti concordano
-una chiave segreta che cifra i dati. Se un attaccante registra il traffico
-oggi e rompe lo scambio di chiavi in seguito con un computer quantistico, può
-leggere i dati. Per questo lo scambio di chiavi è la parte più urgente.</li>
-<li class="">L&#x27;<strong>autenticazione</strong> dimostra <strong>chi</strong> c&#x27;è dall&#x27;altra parte: il certificato di
-un server web, la chiave host di un server SSH. Usa le firme. Per falsificare
-una firma un attaccante deve avere un computer quantistico durante la
-connessione, e romperla dopo non serve: il traffico registrato resta al
-sicuro.</li>
-</ul>
+<p>Quando crei chiavi e certificati, usa RSA 4096 o ECDSA P-384. Evita ECDSA
+P-256, Ed25519, RSA 2048 e DSA.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="status">Stato in NethServer 8<a href="#status" class="hash-link" aria-label="Link diretto a Stato in NethServer 8" title="Link diretto a Stato in NethServer 8" translate="no">​</a></h2>
 
 
 
@@ -68,13 +61,6 @@ sicuro.</li>
 
 
 
-<table><thead><tr><th>Compito</th><th>Protegge</th><th>Rischio da un computer quantistico</th><th>Algoritmo post-quantistico</th><th>In NethServer 8</th></tr></thead><tbody><tr><td>Scambio di chiavi</td><td>Traffico</td><td>Traffico registrato decifrato in seguito</td><td>ML-KEM (<code>X25519MLKEM768</code>)</td><td><a href="#key-exchange-in-nethserver-8" class="">Disponibile ora</a></td></tr><tr><td>Autenticazione</td><td>Identità</td><td>Qualcuno si spaccia per il server</td><td>ML-DSA</td><td><a href="#post-quantum-certificates" class="">Non ancora</a></td></tr></tbody></table>
-<p>Un algoritmo <strong>ibrido</strong> usa insieme un algoritmo classico e uno
-post-quantistico. Resta sicuro finché almeno uno dei due regge. Per questo
-<code>X25519MLKEM768</code> è sicuro anche se X25519 da solo non lo è.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="recommended-algorithms">Algoritmi consigliati<a href="#recommended-algorithms" class="hash-link" aria-label="Link diretto a Algoritmi consigliati" title="Link diretto a Algoritmi consigliati" translate="no">​</a></h2>
-<p>Segui queste regole quando crei chiavi e certificati, sul cluster e dall&#x27;altra
-parte della connessione:</p>
 
 
 
@@ -98,268 +84,110 @@ parte della connessione:</p>
 
 
 
-<table><thead><tr><th></th><th>Usa</th><th>Provvisorio</th><th>Da abbandonare</th></tr></thead><tbody><tr><td>Scambio di chiavi</td><td>ML-KEM, come ibrido <code>X25519MLKEM768</code></td><td>ECDH P-384, DH da 3072 bit o più</td><td>X25519 o P-256 da soli, gruppi DH sotto i 3072 bit</td></tr><tr><td>Firme e certificati</td><td>ML-DSA</td><td>RSA 4096, ECDSA P-384</td><td>ECDSA P-256, Ed25519, RSA 2048, DSA</td></tr></tbody></table>
-<p>Per cifratura e hash mantieni AES-256 e SHA-384 o superiori. I computer
-quantistici li indeboliscono molto meno degli algoritmi a chiave pubblica.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="key-exchange-in-nethserver-8">Scambio di chiavi in NethServer 8<a href="#key-exchange-in-nethserver-8" class="hash-link" aria-label="Link diretto a Scambio di chiavi in NethServer 8" title="Link diretto a Scambio di chiavi in NethServer 8" translate="no">​</a></h2>
-<p>NethServer 8 offre lo scambio di chiavi ibrido <code>X25519MLKEM768</code> in questi
-punti:</p>
-<ul>
-<li class=""><strong>Interfaccia web e applicazioni web</strong>: il proxy HTTP Traefik di ogni nodo,
-sulla porta 443, serve l&#x27;interfaccia web del cluster e le pagine web delle
-applicazioni. I browser recenti usano <code>X25519MLKEM768</code>.</li>
-<li class=""><strong>Posta</strong>: le porte SMTP (25, 465, 587) e IMAP (143, 993) dell&#x27;applicazione
-<a class="" href="/pr-preview/pr-310/it/docs/administrator-manual/applications/mail">Mail</a>. I client di posta e gli altri server di
-posta lo usano se lo supportano. La posta inviata a un altro server lo usa
-solo se quel server lo supporta, altrimenti usa uno scambio di chiavi
-classico.</li>
-<li class=""><strong>Connessioni dalle applicazioni ad altri server</strong>, per esempio i backup: le
-applicazioni usano <code>X25519MLKEM768</code> quando l&#x27;altro server lo supporta.</li>
-<li class=""><strong>SSH e strumenti di sistema del nodo</strong>: su Debian 13 in modo predefinito. Su
-Rocky Linux 9 con la crypto policy <code>DEFAULT:PQ</code>, che l&#x27;installer imposta sui
-nuovi nodi: vedi <a href="#rocky-linux-9" class="">SSH e strumenti di sistema su Rocky Linux 9</a>.</li>
-<li class=""><strong>Tra i nodi del cluster</strong>: la VPN del cluster richiede una chiave
-pre-condivisa. Vedi <a href="#cluster-vpn" class="">VPN del cluster</a>.</li>
-</ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="known-gaps">Limiti noti<a href="#known-gaps" class="hash-link" aria-label="Link diretto a Limiti noti" title="Link diretto a Limiti noti" translate="no">​</a></h3>
-<p>Queste connessioni usano ancora uno scambio di chiavi classico:</p>
-<ul>
-<li class=""><strong>Traffico tra nodi senza chiave pre-condivisa</strong>: la directory utenti (LDAP),
-il database del cluster (Redis), i log e le metriche viaggiano dentro la VPN
-del cluster. Vedi <a href="#cluster-vpn" class="">VPN del cluster</a>.</li>
-<li class=""><strong>Samba Active Directory, LDAPS (porta 636)</strong>: la libreria di cifratura di
-Samba <a class="" href="/pr-preview/pr-310/it/docs/administrator-manual/installation/user_domains#active_directory-section">Active Directory</a>
-non ha algoritmi post-quantistici, e nessuna impostazione li aggiunge. Usa un
-certificato con chiave RSA 4096 o ECDSA P-384. Il certificato autofirmato di
-Samba usa già RSA 4096.</li>
-<li class=""><strong>WebTop</strong>: l&#x27;applicazione web di WebTop gira su Java 8. Le sue connessioni
-ad altri server, come posta, LDAP, calendari remoti e archivi cloud, usano
-uno scambio di chiavi classico. Le connessioni a posta e LDAP dentro il
-cluster sono protette dalla <a href="#cluster-vpn" class="">VPN del cluster</a> o restano sul
-nodo.</li>
-<li class=""><strong>Alcuni servizi Nethesis</strong>, come l&#x27;assistenza remota, non offrono ancora lo
-scambio di chiavi ibrido. Cambieranno lato server: non serve nessuna modifica
-sul cluster.</li>
-</ul>
+
+<table><thead><tr><th>Connessione</th><th>Scambio di chiavi post-quantistico</th><th>Cosa fare</th></tr></thead><tbody><tr><td>Interfaccia web e applicazioni web (porta 443)</td><td>Sì</td><td>Niente</td></tr><tr><td>Posta: SMTP e IMAP</td><td>Sì, quando il client o l&#x27;altro server lo supporta</td><td>Niente</td></tr><tr><td>Applicazioni che si collegano ad altri server, come i backup</td><td>Sì, quando l&#x27;altro server lo supporta</td><td>Niente</td></tr><tr><td>SSH e strumenti di sistema su Debian 13</td><td>Sì</td><td>Niente</td></tr><tr><td>SSH e strumenti di sistema su Rocky Linux 9</td><td>Nuovi nodi: sì. Nodi esistenti: no</td><td><a href="#rocky-linux-9" class="">Cambia la crypto policy</a></td></tr><tr><td>VPN del cluster: directory utenti, Redis, log e metriche tra i nodi</td><td>Nuovi nodi: sì. Nodi esistenti: no</td><td><a href="#cluster-vpn-existing-nodes" class="">Aggiungi la chiave VPN</a></td></tr><tr><td>Samba Active Directory, LDAPS (porta 636)</td><td>No, e nessuna impostazione lo aggiunge</td><td>Usa un certificato RSA 4096 o ECDSA P-384</td></tr><tr><td>Connessioni di WebTop ad altri server (Java 8)</td><td>No</td><td>Niente: dentro il cluster usano la VPN o restano sul nodo</td></tr></tbody></table>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="rocky-linux-9">SSH e strumenti di sistema su Rocky Linux 9<a href="#rocky-linux-9" class="hash-link" aria-label="Link diretto a SSH e strumenti di sistema su Rocky Linux 9" title="Link diretto a SSH e strumenti di sistema su Rocky Linux 9" translate="no">​</a></h2>
-<p>Su Rocky Linux e sulle altre distribuzioni RHEL 9, la <strong>crypto policy</strong>
-stabilisce gli algoritmi di SSH e degli strumenti di sistema che usano OpenSSL,
-come <code>dnf</code>, <code>curl</code> e la connessione al servizio di subscription.</p>
-<p>La policy <code>DEFAULT</code> di Rocky Linux 9 non ha lo scambio di chiavi
-post-quantistico. La policy <code>DEFAULT:PQ</code> lo aggiunge:</p>
-<ul>
-<li class="">SSH offre per primo <code>mlkem768x25519-sha256</code>;</li>
-<li class="">OpenSSL offre per primo <code>X25519MLKEM768</code>.</li>
-</ul>
-<p>I <strong>nuovi nodi</strong> ricevono <code>DEFAULT:PQ</code> dall&#x27;installer, se la policy è <code>DEFAULT</code>
-o <code>LEGACY</code>. Un nodo con un&#x27;altra policy, come <code>FUTURE</code> o <code>FIPS</code>, non viene
-modificato.</p>
-<p>Rispetto a <code>DEFAULT</code>, <code>DEFAULT:PQ</code> aggiunge solo algoritmi: non ne toglie
-nessuno. Alcune immagini dei cloud provider usano invece la policy <code>LEGACY</code>.
-Rispetto a <code>LEGACY</code>, <code>DEFAULT:PQ</code> rifiuta i cifrari CBC di SSH, lo scambio di
-chiavi SHA-1, le firme <code>ssh-rsa</code> (SHA-1) e le firme SHA-1 in TLS. I client SSH
-molto vecchi potrebbero non riuscire più a connettersi: aggiornali.</p>
-<p>Le applicazioni girano in container e non leggono la crypto policy: usano già
-lo scambio di chiavi ibrido. I nodi Debian 13 lo offrono già: non c&#x27;è niente da
-fare.</p>
-<p>I <strong>nodi esistenti</strong> mantengono la loro policy: un aggiornamento non la
-cambia. Per cambiarla, segui questi passi su un nodo alla volta, come <code>root</code>:</p>
+<p>Su Rocky Linux 9 la <strong>crypto policy</strong> stabilisce gli algoritmi di SSH e degli
+strumenti di sistema come <code>dnf</code>. La policy <code>DEFAULT</code> non ha lo scambio di
+chiavi post-quantistico, <code>DEFAULT:PQ</code> lo aggiunge. Le applicazioni girano in
+container e ignorano la policy.</p>
+<p>L&#x27;installer imposta <code>DEFAULT:PQ</code> sui nuovi nodi con policy <code>DEFAULT</code> o
+<code>LEGACY</code>. Non tocca le altre policy, come <code>FUTURE</code> o <code>FIPS</code>.</p>
+<p><code>DEFAULT:PQ</code> rifiuta i cifrari CBC di SSH e lo scambio di chiavi SHA-1, che la
+policy <code>LEGACY</code> di alcune immagini cloud permette: aggiorna i client SSH molto
+vecchi. Le chiavi DSA e le chiavi RSA sotto i 2048 bit smettono di funzionare.</p>
+<p>Per cambiare un nodo esistente, esegui questi passi come <code>root</code>, un nodo alla
+volta:</p>
 <ol>
 <li class="">
-<p>Controlla la policy attuale e cerca impostazioni SSH locali:</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">update-crypto-policies --show</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">grep -ri -E &quot;kexalgorithms|ciphers|macs|hostkeyalgorithms|pubkeyaccepted&quot; /etc/ssh/sshd_config /etc/ssh/sshd_config.d/</span><br></div></code></pre></div></div>
-<p>Il secondo comando non deve stampare niente, o solo commenti: un&#x27;impostazione
-locale prevale sulla policy.</p>
+<p>Controlla la policy attuale e le chiavi SSH che accedono. Il comando <code>grep</code>
+non deve stampare niente: un&#x27;impostazione SSH locale prevale sulla policy.</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">update-crypto-policies --show</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">grep -ri -E &quot;kexalgorithms|ciphers|macs|hostkeyalgorithms|pubkeyaccepted&quot; /etc/ssh/sshd_config /etc/ssh/sshd_config.d/</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">ssh-keygen -lf /root/.ssh/authorized_keys</span><br></div></code></pre></div></div>
 </li>
 <li class="">
-<p>Controlla le chiavi SSH che accedono al nodo:</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">ssh-keygen -lf /root/.ssh/authorized_keys</span><br></div></code></pre></div></div>
-<p>Le chiavi RSA da 2048 bit o più, ECDSA ed Ed25519 continuano a funzionare.
-Le chiavi DSA e le chiavi RSA sotto i 2048 bit smettono di funzionare. Se la
-policy era <code>LEGACY</code>, controlla anche vecchi client, script e apparati di rete
-che accedono via SSH.</p>
+<p>Tieni aperta la sessione SSH. Avvia un timer che rimette la vecchia policy
+dopo 15 minuti, nel caso tu perda l&#x27;accesso, poi imposta la nuova policy:</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">OLD=$(update-crypto-policies --show)</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">systemd-run --unit=pq-revert --on-active=15min /bin/sh -c &quot;update-crypto-policies --set $OLD &amp;&amp; systemctl restart sshd&quot;</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">update-crypto-policies --set DEFAULT:PQ</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">systemctl restart sshd</span><br></div></code></pre></div></div>
 </li>
 <li class="">
-<p>Tieni aperta una sessione SSH fino alla fine. Avvia un timer che rimette la
-vecchia policy dopo 15 minuti, nel caso tu perda l&#x27;accesso:</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">OLD=$(update-crypto-policies --show)</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">systemd-run --unit=pq-revert --on-active=15min /bin/sh -c &quot;update-crypto-policies --set $OLD &amp;&amp; systemctl restart sshd&quot;</span><br></div></code></pre></div></div>
+<p>Da un secondo terminale, apri una nuova sessione SSH e
+<a href="#check-key-exchange" class="">verifica lo scambio di chiavi</a>.</p>
 </li>
 <li class="">
-<p>Imposta la nuova policy e riavvia il server SSH:</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">update-crypto-policies --set DEFAULT:PQ</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">systemctl restart sshd</span><br></div></code></pre></div></div>
-</li>
-<li class="">
-<p>Da un altro terminale, apri una nuova sessione SSH verso il nodo e
-<a href="#check-key-exchange" class="">verifica lo scambio di chiavi</a>. Non chiudere la
-vecchia sessione.</p>
-</li>
-<li class="">
-<p>Conferma la modifica: ferma il timer e riavvia il nodo, così ogni servizio
-legge la nuova policy:</p>
+<p>Se funziona, ferma il timer e riavvia, così ogni servizio legge la nuova
+policy. Dopo il riavvio, <code>systemctl --failed</code> non deve elencare niente.</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">systemctl stop pq-revert.timer</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">systemctl reboot</span><br></div></code></pre></div></div>
-</li>
-<li class="">
-<p>Dopo il riavvio, controlla la policy e cerca servizi in errore:</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">update-crypto-policies --show</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">systemctl --failed</span><br></div></code></pre></div></div>
 </li>
 </ol>
 <p>Per tornare indietro, imposta la vecchia policy, per esempio <code>DEFAULT</code>, e
-riavvia il nodo:</p>
+riavvia:</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">update-crypto-policies --set DEFAULT</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">systemctl reboot</span><br></div></code></pre></div></div>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="ssh-keys">Chiavi SSH<a href="#ssh-keys" class="hash-link" aria-label="Link diretto a Chiavi SSH" title="Link diretto a Chiavi SSH" translate="no">​</a></h2>
-<p>Le chiavi host SSH di un nodo sono create dalla distribuzione Linux durante
-l&#x27;installazione, non da NethServer 8. Le chiavi host post-quantistiche ML-DSA
-richiedono OpenSSH 10.6 o successivo, che Rocky Linux 9 e Debian 13 non
-forniscono ancora.</p>
-<p>Il rischio è basso: per falsificare una chiave host un attaccante deve avere un
-computer quantistico durante la connessione. Lo scambio di chiavi protegge il
-traffico. Per le nuove chiavi SSH di accesso, segui gli
-<a href="#recommended-algorithms" class="">algoritmi consigliati</a>.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="cluster-vpn">VPN del cluster<a href="#cluster-vpn" class="hash-link" aria-label="Link diretto a VPN del cluster" title="Link diretto a VPN del cluster" translate="no">​</a></h2>
-<p>I nodi del cluster comunicano tra loro attraverso una VPN WireGuard, con il
-leader al centro. Dentro la VPN viaggiano la directory utenti (LDAP), il
-database del cluster (Redis), i log e le metriche.</p>
-<p>WireGuard non ha uno scambio di chiavi post-quantistico. Una <strong>chiave
-pre-condivisa</strong> viene mescolata nel suo scambio di chiavi: anche con un
-computer quantistico, il traffico registrato non si può decifrare senza di
-essa.</p>
-<ul>
-<li class=""><strong>Nuovi nodi</strong>: quando un nodo <a class="" href="/pr-preview/pr-310/it/docs/administrator-manual/configuration/cluster#add-node">entra nel cluster</a>, il
-leader gli dà la chiave pre-condivisa del cluster. Il collegamento tra il
-leader e il nuovo nodo la usa. Non c&#x27;è niente da fare. Prima di aggiungere un
-nodo o di <a class="" href="/pr-preview/pr-310/it/docs/administrator-manual/configuration/cluster#node-promotion-section">promuovere un nodo a leader</a>,
-aggiorna ogni nodo all&#x27;ultima versione del core.</li>
-<li class=""><strong>Nodi esistenti</strong>: continuano a funzionare senza la chiave pre-condivisa. Un
-aggiornamento non la aggiunge, perché entrambi gli estremi di un collegamento
-devono cambiare insieme. Un nodo non può essere rimosso e aggiunto di nuovo
-per ottenere la chiave: aggiungila a mano, come spiegato in
-<a href="#cluster-vpn-existing-nodes" class="">Aggiungere la chiave ai nodi esistenti</a>.</li>
-</ul>
+<p>I nodi comunicano attraverso una VPN WireGuard, con il leader al centro.
+WireGuard non ha uno scambio di chiavi post-quantistico, ma una <strong>chiave
+pre-condivisa</strong> protegge il traffico registrato.</p>
+<p>Un nodo che <a class="" href="/pr-preview/pr-310/it/docs/administrator-manual/configuration/cluster#add-node">entra nel cluster</a> riceve la chiave in
+automatico. Prima di aggiungere un nodo o di
+<a class="" href="/pr-preview/pr-310/it/docs/administrator-manual/configuration/cluster#node-promotion-section">promuovere un nodo a leader</a>, aggiorna ogni
+nodo all&#x27;ultima versione del core.</p>
+<p>I nodi esistenti continuano a funzionare senza la chiave. Un nodo non può
+essere rimosso e aggiunto di nuovo, quindi attiva la chiave con il comando qui
+sotto.</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="cluster-vpn-existing-nodes">Aggiungere la chiave ai nodi esistenti<a href="#cluster-vpn-existing-nodes" class="hash-link" aria-label="Link diretto a Aggiungere la chiave ai nodi esistenti" title="Link diretto a Aggiungere la chiave ai nodi esistenti" translate="no">​</a></h3>
-<p>La VPN è a stella: ogni nodo worker ha un solo collegamento, verso il leader.
-Un collegamento con la chiave su un solo estremo smette di funzionare. Il
-worker scopre che deve usare la chiave, e la chiave stessa, dalla sua copia del
-database del cluster, che viaggia dentro quello stesso collegamento. Quindi il
-worker deve averle entrambe nella sua copia prima che uno dei due estremi
-attivi la chiave.</p>
-<div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>avviso</div><div class="admonitionContent_BuS1"><p>Segui i passi nell&#x27;ordine indicato, un worker alla volta. Se un estremo del
-collegamento usa la chiave e l&#x27;altro no, il worker perde la connessione con il
-leader. Smette di ricevere task e aggiornamenti del database finché non lo
-ripari dal suo indirizzo pubblico.</p></div></div>
-<p>Prima di iniziare:</p>
-<ul>
-<li class="">aggiorna ogni nodo all&#x27;ultima versione del core. Un nodo con un core più
-vecchio perde la chiave dopo un cambio di leader;</li>
-<li class="">verifica di poter accedere in SSH a ogni nodo dal suo indirizzo pubblico, non
-attraverso la VPN, per riparare un collegamento se serve;</li>
-<li class="">scegli un momento tranquillo: ogni worker perde il cluster per qualche
-secondo.</li>
-</ul>
-<p>Non mostrare né condividere mai la chiave: non mostrare il file
+<p>Un solo comando sul leader attiva la chiave su tutti i nodi nello stesso
+momento: non serve procedere un worker alla volta.</p>
+<div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>avviso</div><div class="admonitionContent_BuS1"><p>Prima di iniziare:</p><ul>
+<li class="">aggiorna ogni nodo all&#x27;ultima versione del core, e verifica che ogni nodo sia
+acceso. Un nodo con un core più vecchio, o spento, perde il leader;</li>
+<li class="">verifica di poter accedere in SSH a ogni nodo dal suo indirizzo pubblico, per
+riparare un nodo se serve;</li>
+<li class="">scegli un momento tranquillo: la VPN si ferma per qualche secondo.</li>
+</ul><p>Non mostrare né condividere mai la chiave: non mostrare il file
 <code>/etc/nethserver/wg0.psk</code> e non incollare l&#x27;output di <code>wg showconf</code> in ticket o
-chat.</p>
+chat.</p></div></div>
 <ol>
 <li class="">
-<p>Sul leader, una volta sola: crea la chiave del cluster, se il cluster non ne
-ha una, e marca il leader stesso. Per ora i collegamenti non cambiano.</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">runagent -m cluster python3 -c &#x27;import os, agent, cluster.vpn; rdb = agent.redis_connect(privileged=True); cluster.vpn.ensure_psk(rdb); rdb.hset(&quot;node/&quot; + os.environ[&quot;NODE_ID&quot;] + &quot;/vpn&quot;, &quot;psk&quot;, &quot;1&quot;)&#x27;</span><br></div></code></pre></div></div>
+<p>Sul leader, esegui:</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">runagent -m cluster python3 - &lt;&lt;&#x27;EOF&#x27;</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">import json, time, agent, cluster.vpn</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">rdb = agent.redis_connect(privileged=True)</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">cluster.vpn.ensure_psk(rdb)</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">for vpn_key in rdb.scan_iter(&#x27;node/*/vpn&#x27;):</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    rdb.hset(vpn_key, &#x27;psk&#x27;, &#x27;1&#x27;)</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">time.sleep(5)  # let the workers&#x27; Redis copies catch up</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">rdb.publish(&#x27;cluster/event/vpn-changed&#x27;, json.dumps({}))</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">EOF</span><br></div></code></pre></div></div>
 </li>
 <li class="">
-<p>Per ogni worker, trova il suo ID nodo, mostrato nella pagina <code>Nodes</code>. Puoi
-anche eseguire questo comando sul worker:</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">runagent -m cluster printenv NODE_ID</span><br></div></code></pre></div></div>
-<p>Nei passi successivi, sostituisci <code>N</code> con quel numero.</p>
-</li>
-<li class="">
-<p>Sul leader, marca il worker. Non eseguire ancora <code>apply-vpn-routes</code>.</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">redis-cli HSET node/N/vpn psk 1</span><br></div></code></pre></div></div>
-</li>
-<li class="">
-<p>Sul worker, verifica che la sua copia del database abbia il marcatore e la
-chiave:</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">runagent -m cluster python3 -c &#x27;import agent; r = agent.redis_connect(use_replica=True, privileged=True); print(r.hget(&quot;node/N/vpn&quot;, &quot;psk&quot;), r.exists(&quot;private/nodes/vpn_psk&quot;))&#x27;</span><br></div></code></pre></div></div>
-<p>L&#x27;output deve essere <code>1 1</code>. Se non lo è, aspetta qualche secondo ed esegui di
-nuovo il comando. Non andare avanti finché non stampa <code>1 1</code>.</p>
-</li>
-<li class="">
-<p>Sul worker, attiva la chiave. Il collegamento con il leader si ferma.</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">apply-vpn-routes</span><br></div></code></pre></div></div>
-</li>
-<li class="">
-<p>Sul leader, attiva la chiave. Il collegamento torna entro pochi secondi.</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">apply-vpn-routes</span><br></div></code></pre></div></div>
-</li>
-<li class="">
-<p>Verifica il collegamento su entrambi i nodi. L&#x27;ultimo handshake deve essere
-di pochi secondi fa, e la chiave deve essere impostata:</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">wg show wg0 | grep -E &#x27;peer|latest handshake&#x27;</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">wg show wg0 preshared-keys | awk &#x27;{print $1, ($2 == &quot;(none)&quot; ? &quot;no key&quot; : &quot;key set&quot;)}&#x27;</span><br></div></code></pre></div></div>
-<p>Sul worker, verifica anche che il leader risponda sul suo indirizzo VPN, per
-esempio <code>10.5.4.1</code>. Il leader lo mostra con <code>ip -brief address show wg0</code>.</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">ping -c3 10.5.4.1</span><br></div></code></pre></div></div>
+<p>Aspetta circa 30 secondi, poi verifica sul leader. Ogni worker deve
+mostrare <code>key set</code> e un handshake di pochi secondi fa:</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">wg show wg0 dump | awk -v now=&quot;$(date +%s)&quot; &#x27;NR &gt; 1 {print $1, ($2 == &quot;(none)&quot; ? &quot;no key&quot; : &quot;key set&quot;), &quot;handshake&quot;, (now - $5) &quot;s ago&quot;}&#x27;</span><br></div></code></pre></div></div>
 </li>
 </ol>
-<p>Ripeti i passi da 2 a 7 per il worker successivo. La chiave è salvata nella
-configurazione di WireGuard e resta dopo un riavvio.</p>
-<p>Se il passo 6 fallisce, o il worker resta isolato, accedi al worker dal suo
-indirizzo pubblico e togli la chiave dal suo unico collegamento:</p>
+<p>La chiave resta dopo un riavvio.</p>
+<p>Se un worker resta isolato, accedi al worker dal suo indirizzo pubblico ed
+esegui <code>apply-vpn-routes</code>. Se il collegamento non torna, annulla la modifica
+per tutto il cluster, poi riprova quando ogni nodo è acceso e aggiornato:</p>
+<ol>
+<li class="">
+<p>Sul leader:</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">runagent -m cluster python3 -c &#x27;import agent; r = agent.redis_connect(privileged=True); [r.hdel(k, &quot;psk&quot;) for k in r.scan_iter(&quot;node/*/vpn&quot;)]&#x27;</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">for peer in $(wg show wg0 peers); do wg set wg0 peer &quot;$peer&quot; preshared-key /dev/null; done</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">wg-quick save wg0</span><br></div></code></pre></div></div>
+</li>
+<li class="">
+<p>Su ogni worker, dal suo indirizzo pubblico:</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">wg set wg0 peer &quot;$(wg show wg0 peers)&quot; preshared-key /dev/null &amp;&amp; wg-quick save wg0</span><br></div></code></pre></div></div>
-<p>Il worker resta marcato, quindi riattiva la chiave la prossima volta che le sue
-rotte cambiano. Esegui di nuovo il passo 6, oppure annulla tutte le modifiche
-per il worker <code>N</code>:</p>
-<ol>
-<li class="">
-<p>Sul worker, esegui il comando qui sopra.</p>
-</li>
-<li class="">
-<p>Sul leader, togli la chiave dal collegamento con il worker, e il marcatore:</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">wg set wg0 peer &quot;$(redis-cli --raw HGET node/N/vpn public_key)&quot; preshared-key /dev/null &amp;&amp; wg-quick save wg0</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">redis-cli HDEL node/N/vpn psk</span><br></div></code></pre></div></div>
 </li>
 </ol>
-<p>Togliere solo il marcatore non toglie la chiave dal collegamento.</p>
+<p>Esegui entrambe le parti. Il comando del worker da solo dura solo fino al
+prossimo aggiornamento delle rotte, perché il worker è ancora marcato per usare
+la chiave.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="check-key-exchange">Verificare lo scambio di chiavi<a href="#check-key-exchange" class="hash-link" aria-label="Link diretto a Verificare lo scambio di chiavi" title="Link diretto a Verificare lo scambio di chiavi" translate="no">​</a></h2>
-<p>Da un computer con OpenSSL 3.5 o successivo, verifica lo scambio di chiavi
-dell&#x27;interfaccia web:</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">openssl s_client -connect node.example.org:443 -groups X25519MLKEM768 &lt;/dev/null 2&gt;&amp;1 | grep &#x27;Negotiated TLS1.3 group&#x27;</span><br></div></code></pre></div></div>
-<p>L&#x27;output mostra <code>X25519MLKEM768</code>. L&#x27;opzione <code>-groups</code> offre solo lo scambio di
-chiavi ibrido: se il server non lo supporta, la connessione fallisce e il
-comando non stampa niente.</p>
-<p>Lo stesso comando verifica le porte della posta, per esempio IMAPS e SMTP
-submission:</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">openssl s_client -connect mail.example.org:993 -groups X25519MLKEM768 &lt;/dev/null 2&gt;&amp;1 | grep &#x27;Negotiated TLS1.3 group&#x27;</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">openssl s_client -connect mail.example.org:587 -starttls smtp -groups X25519MLKEM768 &lt;/dev/null 2&gt;&amp;1 | grep &#x27;Negotiated TLS1.3 group&#x27;</span><br></div></code></pre></div></div>
-<p>Su un nodo, esegui il comando senza <code>-groups</code> verso un server che il nodo usa,
-per vedere lo scambio di chiavi delle connessioni del nodo stesso.</p>
-<p>Da un computer con OpenSSH 9.9 o successivo, verifica lo scambio di chiavi di
-SSH:</p>
+<p>Da un computer con OpenSSL 3.5 o successivo, verifica l&#x27;interfaccia web e le
+porte della posta. L&#x27;output deve mostrare <code>X25519MLKEM768</code>. Se non mostra
+niente, il server non lo supporta.</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">openssl s_client -connect node.example.org:443 -groups X25519MLKEM768 &lt;/dev/null 2&gt;&amp;1 | grep &#x27;Negotiated TLS1.3 group&#x27;</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">openssl s_client -connect mail.example.org:993 -groups X25519MLKEM768 &lt;/dev/null 2&gt;&amp;1 | grep &#x27;Negotiated TLS1.3 group&#x27;</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">openssl s_client -connect mail.example.org:587 -starttls smtp -groups X25519MLKEM768 &lt;/dev/null 2&gt;&amp;1 | grep &#x27;Negotiated TLS1.3 group&#x27;</span><br></div></code></pre></div></div>
+<p>Da un computer con OpenSSH 9.9 o successivo, verifica SSH. L&#x27;output deve
+mostrare <code>mlkem768x25519-sha256</code>, non <code>curve25519-sha256</code>.</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">ssh -v root@node.example.org true 2&gt;&amp;1 | grep &#x27;kex: algorithm&#x27;</span><br></div></code></pre></div></div>
-<p>L&#x27;output mostra <code>mlkem768x25519-sha256</code>. Un nodo Rocky Linux 9 con la policy
-<code>DEFAULT</code> mostra <code>curve25519-sha256</code>.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="post-quantum-certificates">Certificati post-quantistici<a href="#post-quantum-certificates" class="hash-link" aria-label="Link diretto a Certificati post-quantistici" title="Link diretto a Certificati post-quantistici" translate="no">​</a></h2>
-<p>I certificati con chiavi ML-DSA non sono ancora supportati. Richiedono:</p>
-<ul>
-<li class="">un&#x27;autorità di certificazione che li rilasci: Let&#x27;s Encrypt prevede di
-iniziare nel 2027, senza una data certa;</li>
-<li class="">browser e altri client che li accettino;</li>
-<li class="">il supporto in Traefik, per richiederli e servirli.</li>
-</ul>
-<p>NethServer 8 li supporterà quando lo faranno Let&#x27;s Encrypt, i browser e
-Traefik. Fino ad allora, usa certificati RSA 4096 o ECDSA P-384. Sono una
-scelta provvisoria sicura: un attacco quantistico a un certificato richiede un
-computer quantistico al momento della connessione, e il traffico è già protetto
-dallo scambio di chiavi post-quantistico. NethServer 8 segue già questa regola:</p>
-<ul>
-<li class="">i <a class="" href="/pr-preview/pr-310/it/docs/administrator-manual/configuration/certificates#lets-encrypt-request-section">certificati Let&#x27;s Encrypt</a>
-sono richiesti con una chiave RSA 4096;</li>
-<li class="">il certificato autofirmato creato durante l&#x27;installazione usa una chiave RSA
-4096.</li>
-</ul>
-<p>Se <a class="" href="/pr-preview/pr-310/it/docs/administrator-manual/configuration/certificates#custom-certificates-section">carichi un certificato</a>,
-scegli una chiave RSA 4096 o ECDSA P-384. Dal 15 marzo 2027 Chrome non si fida
-più dei certificati rilasciati da un&#x27;autorità di certificazione con chiave
-ECDSA P-256. Per vedere le chiavi della catena di certificati:</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">openssl s_client -connect node.example.org:443 -showcerts &lt;/dev/null 2&gt;/dev/null | grep -E &#x27;^ *[0-9] s:|a:PKEY&#x27;</span><br></div></code></pre></div></div>
-<p>La riga <code>0</code> è il certificato del server, le righe successive sono le autorità
-di certificazione. Nell&#x27;output, <code>prime256v1</code> è una chiave P-256 e <code>secp384r1</code>
-una chiave P-384.</p></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/NethServer/ns8-docs/blob/main/docs/administrator-manual/configuration/post_quantum.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Modifica questa pagina</a></div><div class="col lastUpdated_JAkA"></div></div></footer><div class="versionFooter_GEsS"><span class="versionText_BSdA">NethServer <span class="versionNumber_jKi7">8</span></span></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Pagina del documento"><a class="pagination-nav__link pagination-nav__link--prev" href="/pr-preview/pr-310/it/docs/administrator-manual/configuration/metrics"><div class="pagination-nav__sublabel">Precedente</div><div class="pagination-nav__label">Metriche e avvisi</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/pr-preview/pr-310/it/docs/administrator-manual/applications/crowdsec"><div class="pagination-nav__sublabel">Successivo</div><div class="pagination-nav__label">CrowdSec</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#traffic-and-authentication" class="table-of-contents__link toc-highlight">Traffico e autenticazione</a></li><li><a href="#recommended-algorithms" class="table-of-contents__link toc-highlight">Algoritmi consigliati</a></li><li><a href="#key-exchange-in-nethserver-8" class="table-of-contents__link toc-highlight">Scambio di chiavi in NethServer 8</a><ul><li><a href="#known-gaps" class="table-of-contents__link toc-highlight">Limiti noti</a></li></ul></li><li><a href="#rocky-linux-9" class="table-of-contents__link toc-highlight">SSH e strumenti di sistema su Rocky Linux 9</a></li><li><a href="#ssh-keys" class="table-of-contents__link toc-highlight">Chiavi SSH</a></li><li><a href="#cluster-vpn" class="table-of-contents__link toc-highlight">VPN del cluster</a><ul><li><a href="#cluster-vpn-existing-nodes" class="table-of-contents__link toc-highlight">Aggiungere la chiave ai nodi esistenti</a></li></ul></li><li><a href="#check-key-exchange" class="table-of-contents__link toc-highlight">Verificare lo scambio di chiavi</a></li><li><a href="#post-quantum-certificates" class="table-of-contents__link toc-highlight">Certificati post-quantistici</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentazione</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/pr-preview/pr-310/it/docs/administrator-manual">Manuale dell&#x27;amministratore</a></li><li class="footer__item"><a class="footer__link-item" href="/pr-preview/pr-310/it/docs/user-manual">Manuale utente</a></li><li class="footer__item"><a class="footer__link-item" href="/pr-preview/pr-310/it/docs/tutorial">Tutorial</a></li><li class="footer__item"><a href="https://nethserver.github.io/ns8-core/" target="_blank" rel="noopener noreferrer" class="footer__link-item">Manuale sviluppatore<svg width="13.5" height="13.5" aria-label="(si apre in una nuova scheda)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentazione legacy</div><ul class="footer__items clean-list"><li class="footer__item">
+<p>I certificati post-quantistici (ML-DSA) aspettano Let&#x27;s Encrypt, che li prevede
+per il 2027, i browser e Traefik. Fino ad allora, NethServer 8 usa chiavi RSA
+4096 per i certificati Let&#x27;s Encrypt e per il suo certificato autofirmato. Se
+<a class="" href="/pr-preview/pr-310/it/docs/administrator-manual/configuration/certificates#custom-certificates-section">carichi un certificato</a>, usa una
+chiave RSA 4096 o ECDSA P-384: dal 15 marzo 2027 Chrome non si fida più dei
+certificati rilasciati da un&#x27;autorità di certificazione con chiave ECDSA P-256.</p></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/NethServer/ns8-docs/blob/main/docs/administrator-manual/configuration/post_quantum.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>Modifica questa pagina</a></div><div class="col lastUpdated_JAkA"></div></div></footer><div class="versionFooter_GEsS"><span class="versionText_BSdA">NethServer <span class="versionNumber_jKi7">8</span></span></div></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="Pagina del documento"><a class="pagination-nav__link pagination-nav__link--prev" href="/pr-preview/pr-310/it/docs/administrator-manual/configuration/metrics"><div class="pagination-nav__sublabel">Precedente</div><div class="pagination-nav__label">Metriche e avvisi</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/pr-preview/pr-310/it/docs/administrator-manual/applications/crowdsec"><div class="pagination-nav__sublabel">Successivo</div><div class="pagination-nav__label">CrowdSec</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#what-matters-now" class="table-of-contents__link toc-highlight">Cosa conta oggi</a></li><li><a href="#status" class="table-of-contents__link toc-highlight">Stato in NethServer 8</a></li><li><a href="#rocky-linux-9" class="table-of-contents__link toc-highlight">SSH e strumenti di sistema su Rocky Linux 9</a></li><li><a href="#cluster-vpn" class="table-of-contents__link toc-highlight">VPN del cluster</a><ul><li><a href="#cluster-vpn-existing-nodes" class="table-of-contents__link toc-highlight">Aggiungere la chiave ai nodi esistenti</a></li></ul></li><li><a href="#check-key-exchange" class="table-of-contents__link toc-highlight">Verificare lo scambio di chiavi</a></li><li><a href="#post-quantum-certificates" class="table-of-contents__link toc-highlight">Certificati post-quantistici</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentazione</div><ul class="footer__items clean-list"><li class="footer__item"><a class="footer__link-item" href="/pr-preview/pr-310/it/docs/administrator-manual">Manuale dell&#x27;amministratore</a></li><li class="footer__item"><a class="footer__link-item" href="/pr-preview/pr-310/it/docs/user-manual">Manuale utente</a></li><li class="footer__item"><a class="footer__link-item" href="/pr-preview/pr-310/it/docs/tutorial">Tutorial</a></li><li class="footer__item"><a href="https://nethserver.github.io/ns8-core/" target="_blank" rel="noopener noreferrer" class="footer__link-item">Manuale sviluppatore<svg width="13.5" height="13.5" aria-label="(si apre in una nuova scheda)" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Documentazione legacy</div><ul class="footer__items clean-list"><li class="footer__item">
                 <div class="legacy-docs-link-container">
                 NethServer 7
                   <a class="footer__link-item" href="/en/v7/" target="_blank">en</a>
