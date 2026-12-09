@@ -80,8 +80,8 @@ punti:
 - **Connessioni dalle applicazioni ad altri server**, per esempio i backup: le
   applicazioni usano `X25519MLKEM768` quando l'altro server lo supporta.
 - **SSH e strumenti di sistema del nodo**: su Debian 13 in modo predefinito. Su
-  Rocky Linux 9 solo dopo aver cambiato la crypto policy: vedi
-  [SSH e strumenti di sistema su Rocky Linux 9](#rocky-linux-9).
+  Rocky Linux 9 con la crypto policy `DEFAULT:PQ`, che l'installer imposta sui
+  nuovi nodi: vedi [SSH e strumenti di sistema su Rocky Linux 9](#rocky-linux-9).
 - **Tra i nodi del cluster**: la VPN del cluster richiede una chiave
   pre-condivisa. Vedi [VPN del cluster](#cluster-vpn).
 
@@ -118,17 +118,22 @@ post-quantistico. La policy `DEFAULT:PQ` lo aggiunge:
 - SSH offre per primo `mlkem768x25519-sha256`;
 - OpenSSL offre per primo `X25519MLKEM768`.
 
+I **nuovi nodi** ricevono `DEFAULT:PQ` dall'installer, se la policy è `DEFAULT`
+o `LEGACY`. Un nodo con un'altra policy, come `FUTURE` o `FIPS`, non viene
+modificato.
+
 Rispetto a `DEFAULT`, `DEFAULT:PQ` aggiunge solo algoritmi: non ne toglie
 nessuno. Alcune immagini dei cloud provider usano invece la policy `LEGACY`.
-Rispetto a `LEGACY`, `DEFAULT:PQ` toglie anche i cifrari CBC di SSH, lo scambio
-di chiavi SHA-1, le firme `ssh-rsa` (SHA-1) e le firme SHA-1 in TLS.
+Rispetto a `LEGACY`, `DEFAULT:PQ` rifiuta i cifrari CBC di SSH, lo scambio di
+chiavi SHA-1, le firme `ssh-rsa` (SHA-1) e le firme SHA-1 in TLS. I client SSH
+molto vecchi potrebbero non riuscire più a connettersi: aggiornali.
 
 Le applicazioni girano in container e non leggono la crypto policy: usano già
 lo scambio di chiavi ibrido. I nodi Debian 13 lo offrono già: non c'è niente da
 fare.
 
-Cambia un nodo alla volta. Esegui questi passi come `root` su ogni nodo Rocky
-Linux 9:
+I **nodi esistenti** mantengono la loro policy: un aggiornamento non la
+cambia. Per cambiarla, segui questi passi su un nodo alla volta, come `root`:
 
 1.  Controlla la policy attuale e cerca impostazioni SSH locali:
 

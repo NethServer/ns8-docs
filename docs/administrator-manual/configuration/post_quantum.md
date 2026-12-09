@@ -75,8 +75,8 @@ NethServer 8 offers the hybrid key exchange `X25519MLKEM768` in these places:
 - **Connections from applications to other servers**, for example backups:
   applications use `X25519MLKEM768` when the other server supports it.
 - **SSH and system tools of the node**: on Debian 13 by default. On Rocky
-  Linux 9 only after you change the crypto policy: see
-  [SSH and system tools on Rocky Linux 9](#rocky-linux-9).
+  Linux 9 with the `DEFAULT:PQ` crypto policy, which the installer sets on new
+  nodes: see [SSH and system tools on Rocky Linux 9](#rocky-linux-9).
 - **Between cluster nodes**: the cluster VPN needs a preshared key. See
   [Cluster VPN](#cluster-vpn).
 
@@ -112,15 +112,21 @@ The `DEFAULT` policy of Rocky Linux 9 has no post-quantum key exchange. The
 - SSH offers `mlkem768x25519-sha256` first;
 - OpenSSL offers `X25519MLKEM768` first.
 
+**New nodes** get `DEFAULT:PQ` from the installer, if the policy is `DEFAULT`
+or `LEGACY`. A node with another policy, like `FUTURE` or `FIPS`, is not
+changed.
+
 Compared to `DEFAULT`, `DEFAULT:PQ` only adds algorithms: it removes none. Some
 cloud provider images use the `LEGACY` policy instead. Compared to `LEGACY`,
-`DEFAULT:PQ` also removes the SSH CBC ciphers, the SHA-1 key exchange and the
-`ssh-rsa` (SHA-1) signatures, and SHA-1 signatures in TLS.
+`DEFAULT:PQ` refuses the SSH CBC ciphers, the SHA-1 key exchange and the
+`ssh-rsa` (SHA-1) signatures, and SHA-1 signatures in TLS. Very old SSH
+clients may stop connecting: update them.
 
 Applications run in containers and do not read the crypto policy: they already
 use the hybrid key exchange. Debian 13 nodes already offer it: nothing to do.
 
-Change one node at a time. Run these steps as `root` on each Rocky Linux 9 node:
+**Existing nodes** keep their policy: an update does not change it. To change
+it, follow these steps on one node at a time, as `root`:
 
 1.  Check the current policy and look for local SSH settings:
 
