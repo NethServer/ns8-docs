@@ -107,8 +107,8 @@ recorded traffic.
 
 A node that [joins the cluster](cluster.md#add-node) gets the key
 automatically. Before you add a node or
-[promote a node to leader](cluster.md#node-promotion-section), update every
-node to the latest core version.
+[promote a node to leader](cluster.md#node-promotion-section), update the core
+of the cluster.
 
 Existing nodes keep working without the key. A node can't be removed and
 joined again, so turn the key on with the command below.
@@ -122,18 +122,24 @@ you do not need to go one worker at a time.
 
 Before you start:
 
-- update every node to the latest core version, and make sure every node is
-  on. A node with an older core, or switched off, loses the leader;
+<!-- TODO(ns8-core#1441): check the core release that includes the cluster VPN key before merging -->
+
+- every node must run the release that includes the cluster VPN key. Go to
+  `Software Center`, open the three-dots menu, select `Core applications` and
+  click **Update core**: it updates every node. The same page shows the core
+  version of each node;
+- make sure every node is on. A node with an older core, or switched off,
+  loses the leader and does not come back by itself: see the recovery below;
 - make sure you can log in with SSH to every node on its public address, to
   repair a node if needed;
-- choose a quiet moment: the VPN stops for a few seconds.
+- choose a quiet moment: the VPN can stop for a few seconds.
 
 Never print or share the key: do not show the file `/etc/nethserver/wg0.psk`,
 and do not paste the output of `wg showconf` in tickets or chats.
 
 :::
 
-1.  On the leader, run:
+1.  On the leader, run this command. It prints nothing.
 
     ```bash
     runagent -m cluster python3 - <<'EOF'
@@ -147,18 +153,36 @@ and do not paste the output of `wg showconf` in tickets or chats.
     EOF
     ```
 
-2.  Wait about 30 seconds, then check on the leader. Each worker must show
+2.  Wait about 30 seconds, then check on the leader. Each line starts with the
+    VPN address of a worker, for example `10.5.4.2/32`. Each worker must show
     `key set` and a handshake a few seconds old:
 
     ```bash
-    wg show wg0 dump | awk -v now="$(date +%s)" 'NR > 1 {print $1, ($2 == "(none)" ? "no key" : "key set"), "handshake", (now - $5) "s ago"}'
+    wg show wg0 dump | awk -v now="$(date +%s)" 'NR > 1 {print $4, ($2 == "(none)" ? "no key" : "key set"), "handshake", ($5 == 0 ? "never" : (now - $5) "s ago")}'
     ```
 
 The key stays after a reboot.
 
-If a worker stays cut off, log in to it on its public address and run
-`apply-vpn-routes`. If the link does not come back, undo the change for the
-whole cluster, then try again when every node is on and up to date:
+If a worker stays cut off, for example because it was off during the change,
+its copy of the cluster database is old. Let it connect once without the key:
+
+1.  On the worker, print its VPN public key:
+
+    ```bash
+    wg show wg0 public-key
+    ```
+
+2.  On the leader, remove the key for that worker only. Replace `WORKER_KEY`
+    with the output of step 1:
+
+    ```bash
+    wg set wg0 peer WORKER_KEY preshared-key /dev/null
+    ```
+
+3.  On the worker, wait about 30 seconds, then run `apply-vpn-routes`.
+4.  On the leader, run `apply-vpn-routes`.
+
+If the link still does not come back, undo the change for the whole cluster:
 
 1.  On the leader:
 
@@ -175,7 +199,8 @@ whole cluster, then try again when every node is on and up to date:
     ```
 
 Run both parts. The worker command alone lasts only until the next routes
-update, because the worker is still marked to use the key.
+update, because the worker is still marked to use the key. The key stays
+saved: it is used again if you turn it back on.
 
 ## Check the key exchange {#check-key-exchange}
 

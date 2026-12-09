@@ -111,8 +111,8 @@ pre-condivisa** protegge il traffico registrato.
 
 Un nodo che [entra nel cluster](cluster.md#add-node) riceve la chiave in
 automatico. Prima di aggiungere un nodo o di
-[promuovere un nodo a leader](cluster.md#node-promotion-section), aggiorna ogni
-nodo all'ultima versione del core.
+[promuovere un nodo a leader](cluster.md#node-promotion-section), aggiorna il
+core del cluster.
 
 I nodi esistenti continuano a funzionare senza la chiave. Un nodo non può
 essere rimosso e aggiunto di nuovo, quindi attiva la chiave con il comando qui
@@ -127,11 +127,17 @@ momento: non serve procedere un worker alla volta.
 
 Prima di iniziare:
 
-- aggiorna ogni nodo all'ultima versione del core, e verifica che ogni nodo sia
-  acceso. Un nodo con un core più vecchio, o spento, perde il leader;
+<!-- TODO(ns8-core#1441): check the core release that includes the cluster VPN key before merging -->
+
+- ogni nodo deve avere la release che include la chiave della VPN del cluster.
+  Vai in `Software Center`, apri il menu a tre punti, seleziona
+  `Core applications` e clicca su **Update core**: aggiorna tutti i nodi. La
+  stessa pagina mostra la versione del core di ogni nodo;
+- verifica che ogni nodo sia acceso. Un nodo con un core più vecchio, o spento,
+  perde il leader e non torna da solo: vedi il ripristino qui sotto;
 - verifica di poter accedere in SSH a ogni nodo dal suo indirizzo pubblico, per
   riparare un nodo se serve;
-- scegli un momento tranquillo: la VPN si ferma per qualche secondo.
+- scegli un momento tranquillo: la VPN può fermarsi per qualche secondo.
 
 Non mostrare né condividere mai la chiave: non mostrare il file
 `/etc/nethserver/wg0.psk` e non incollare l'output di `wg showconf` in ticket o
@@ -139,7 +145,7 @@ chat.
 
 :::
 
-1.  Sul leader, esegui:
+1.  Sul leader, esegui questo comando. Non stampa niente.
 
     ```bash
     runagent -m cluster python3 - <<'EOF'
@@ -153,18 +159,37 @@ chat.
     EOF
     ```
 
-2.  Aspetta circa 30 secondi, poi verifica sul leader. Ogni worker deve
+2.  Aspetta circa 30 secondi, poi verifica sul leader. Ogni riga inizia con
+    l'indirizzo VPN di un worker, per esempio `10.5.4.2/32`. Ogni worker deve
     mostrare `key set` e un handshake di pochi secondi fa:
 
     ```bash
-    wg show wg0 dump | awk -v now="$(date +%s)" 'NR > 1 {print $1, ($2 == "(none)" ? "no key" : "key set"), "handshake", (now - $5) "s ago"}'
+    wg show wg0 dump | awk -v now="$(date +%s)" 'NR > 1 {print $4, ($2 == "(none)" ? "no key" : "key set"), "handshake", ($5 == 0 ? "never" : (now - $5) "s ago")}'
     ```
 
 La chiave resta dopo un riavvio.
 
-Se un worker resta isolato, accedi al worker dal suo indirizzo pubblico ed
-esegui `apply-vpn-routes`. Se il collegamento non torna, annulla la modifica
-per tutto il cluster, poi riprova quando ogni nodo è acceso e aggiornato:
+Se un worker resta isolato, per esempio perché era spento durante la modifica,
+la sua copia del database del cluster è vecchia. Lascialo connettere una volta
+senza la chiave:
+
+1.  Sul worker, stampa la sua chiave pubblica VPN:
+
+    ```bash
+    wg show wg0 public-key
+    ```
+
+2.  Sul leader, togli la chiave solo per quel worker. Sostituisci `WORKER_KEY`
+    con l'output del passo 1:
+
+    ```bash
+    wg set wg0 peer WORKER_KEY preshared-key /dev/null
+    ```
+
+3.  Sul worker, aspetta circa 30 secondi, poi esegui `apply-vpn-routes`.
+4.  Sul leader, esegui `apply-vpn-routes`.
+
+Se il collegamento ancora non torna, annulla la modifica per tutto il cluster:
 
 1.  Sul leader:
 
@@ -182,7 +207,7 @@ per tutto il cluster, poi riprova quando ogni nodo è acceso e aggiornato:
 
 Esegui entrambe le parti. Il comando del worker da solo dura solo fino al
 prossimo aggiornamento delle rotte, perché il worker è ancora marcato per usare
-la chiave.
+la chiave. La chiave resta salvata: viene usata di nuovo se la riattivi.
 
 ## Verificare lo scambio di chiavi {#check-key-exchange}
 
