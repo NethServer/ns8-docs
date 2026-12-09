@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.1">
 <title data-rh="true">Post-quantum cryptography | NethServer 8 documentation</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://docs.nethserver.org/pr-preview/pr-310/img/docusaurus-social-card.jpg"><meta data-rh="true" name="twitter:image" content="https://docs.nethserver.org/pr-preview/pr-310/img/docusaurus-social-card.jpg"><meta data-rh="true" property="og:url" content="https://docs.nethserver.org/pr-preview/pr-310/docs/administrator-manual/configuration/post_quantum"><meta data-rh="true" property="og:locale" content="en_US"><meta data-rh="true" property="og:locale:alternate" content="it_IT"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Post-quantum cryptography | NethServer 8 documentation"><meta data-rh="true" name="description" content="post-quantum-cryptography}"><meta data-rh="true" property="og:description" content="post-quantum-cryptography}"><link data-rh="true" rel="icon" href="/pr-preview/pr-310/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://docs.nethserver.org/pr-preview/pr-310/docs/administrator-manual/configuration/post_quantum"><link data-rh="true" rel="alternate" href="https://docs.nethserver.org/pr-preview/pr-310/docs/administrator-manual/configuration/post_quantum" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://docs.nethserver.org/pr-preview/pr-310/it/docs/administrator-manual/configuration/post_quantum" hreflang="it-IT"><link data-rh="true" rel="alternate" href="https://docs.nethserver.org/pr-preview/pr-310/docs/administrator-manual/configuration/post_quantum" hreflang="x-default"><link data-rh="true" rel="preconnect" href="https://SVYGK2UNEY-dsn.algolia.net" crossorigin="anonymous"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Post-quantum cryptography","item":"https://docs.nethserver.org/pr-preview/pr-310/docs/administrator-manual/configuration/post_quantum"}]}</script><link rel="search" type="application/opensearchdescription+xml" title="NethServer 8 documentation" href="/pr-preview/pr-310/opensearch.xml"><link rel="stylesheet" href="/pr-preview/pr-310/assets/css/styles.c61e80aa.css">
-<script src="/pr-preview/pr-310/assets/js/runtime~main.fdccb4b7.js" defer="defer"></script>
+<script src="/pr-preview/pr-310/assets/js/runtime~main.0d7c5852.js" defer="defer"></script>
 <script src="/pr-preview/pr-310/assets/js/main.f7ef99f2.js" defer="defer"></script>
 </head>
 <body>
@@ -111,8 +111,8 @@ when that server supports it, otherwise a classic key exchange.</li>
 <li class=""><strong>Connections from applications to other servers</strong>, for example backups:
 applications use <code>X25519MLKEM768</code> when the other server supports it.</li>
 <li class=""><strong>SSH and system tools of the node</strong>: on Debian 13 by default. On Rocky
-Linux 9 only after you change the crypto policy: see
-<a href="#rocky-linux-9" class="">SSH and system tools on Rocky Linux 9</a>.</li>
+Linux 9 with the <code>DEFAULT:PQ</code> crypto policy, which the installer sets on new
+nodes: see <a href="#rocky-linux-9" class="">SSH and system tools on Rocky Linux 9</a>.</li>
 <li class=""><strong>Between cluster nodes</strong>: the cluster VPN needs a preshared key. See
 <a href="#cluster-vpn" class="">Cluster VPN</a>.</li>
 </ul>
@@ -145,13 +145,18 @@ and the connection to the subscription service.</p>
 <li class="">SSH offers <code>mlkem768x25519-sha256</code> first;</li>
 <li class="">OpenSSL offers <code>X25519MLKEM768</code> first.</li>
 </ul>
+<p><strong>New nodes</strong> get <code>DEFAULT:PQ</code> from the installer, if the policy is <code>DEFAULT</code>
+or <code>LEGACY</code>. A node with another policy, like <code>FUTURE</code> or <code>FIPS</code>, is not
+changed.</p>
 <p>Compared to <code>DEFAULT</code>, <code>DEFAULT:PQ</code> only adds algorithms: it removes none. Some
 cloud provider images use the <code>LEGACY</code> policy instead. Compared to <code>LEGACY</code>,
-<code>DEFAULT:PQ</code> also removes the SSH CBC ciphers, the SHA-1 key exchange and the
-<code>ssh-rsa</code> (SHA-1) signatures, and SHA-1 signatures in TLS.</p>
+<code>DEFAULT:PQ</code> refuses the SSH CBC ciphers, the SHA-1 key exchange and the
+<code>ssh-rsa</code> (SHA-1) signatures, and SHA-1 signatures in TLS. Very old SSH
+clients may stop connecting: update them.</p>
 <p>Applications run in containers and do not read the crypto policy: they already
 use the hybrid key exchange. Debian 13 nodes already offer it: nothing to do.</p>
-<p>Change one node at a time. Run these steps as <code>root</code> on each Rocky Linux 9 node:</p>
+<p><strong>Existing nodes</strong> keep their policy: an update does not change it. To change
+it, follow these steps on one node at a time, as <code>root</code>:</p>
 <ol>
 <li class="">
 <p>Check the current policy and look for local SSH settings:</p>
