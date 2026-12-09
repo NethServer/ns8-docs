@@ -216,18 +216,118 @@ decrypted without it.
   node to the latest core version.
 - **Existing nodes**: they keep working without the preshared key. An update
   does not add it, because both ends of a link must change together. A node
-  can't be removed and joined again to get the key. A procedure to add it by
-  hand will be published.
+  can't be removed and joined again to get the key: add it by hand, as
+  explained in [Add the key to existing nodes](#cluster-vpn-existing-nodes).
+
+### Add the key to existing nodes {#cluster-vpn-existing-nodes}
+
+The VPN is a star: each worker node has one link, to the leader. A link with
+the key on one end only stops working. The worker learns that it must use the
+key, and the key itself, from its copy of the cluster database, which travels
+inside that same link. So the worker must have both in its copy before either
+end turns the key on.
 
 :::warning
 
-Do not add a preshared key to existing nodes by hand without that procedure.
-The order matters: the leader must expect the key before the worker node uses
-it. If the worker uses it first, it loses the connection to the leader, stops
-receiving tasks and database updates, and you need console access to repair
-it.
+Follow the steps in the given order, one worker at a time. If one end of a
+link uses the key and the other does not, the worker loses the connection to
+the leader. It stops receiving tasks and database updates until you repair it
+from its public address.
 
 :::
+
+Before you start:
+
+- update every node to the latest core version. A node with an older core
+  drops the key after a leader change;
+- make sure you can log in with SSH to every node on its public address, not
+  through the VPN, to repair a link if needed;
+- choose a quiet moment: each worker loses the cluster for a few seconds.
+
+Never print or share the key: do not show the file `/etc/nethserver/wg0.psk`,
+and do not paste the output of `wg showconf` in tickets or chats.
+
+1.  On the leader, once: create the cluster key, if the cluster has none, and
+    mark the leader itself. Nothing changes on the links yet.
+
+    ```bash
+    runagent -m cluster python3 -c 'import os, agent, cluster.vpn; rdb = agent.redis_connect(privileged=True); cluster.vpn.ensure_psk(rdb); rdb.hset("node/" + os.environ["NODE_ID"] + "/vpn", "psk", "1")'
+    ```
+
+2.  For each worker, find its node ID, shown in the `Nodes` page. You can also
+    run this command on the worker:
+
+    ```bash
+    runagent -m cluster printenv NODE_ID
+    ```
+
+    In the next steps, replace `N` with that number.
+
+3.  On the leader, mark the worker. Do not run `apply-vpn-routes` yet.
+
+    ```bash
+    redis-cli HSET node/N/vpn psk 1
+    ```
+
+4.  On the worker, check that its copy of the database has the mark and the
+    key:
+
+    ```bash
+    runagent -m cluster python3 -c 'import agent; r = agent.redis_connect(use_replica=True, privileged=True); print(r.hget("node/N/vpn", "psk"), r.exists("private/nodes/vpn_psk"))'
+    ```
+
+    The output must be `1 1`. If it is not, wait a few seconds and run the
+    command again. Do not go on until it prints `1 1`.
+
+5.  On the worker, turn the key on. The link to the leader stops.
+
+    ```bash
+    apply-vpn-routes
+    ```
+
+6.  On the leader, turn the key on. The link comes back within a few seconds.
+
+    ```bash
+    apply-vpn-routes
+    ```
+
+7.  Check the link on both nodes. The latest handshake must be a few seconds
+    old, and the key must be set:
+
+    ```bash
+    wg show wg0 | grep -E 'peer|latest handshake'
+    wg show wg0 preshared-keys | awk '{print $1, ($2 == "(none)" ? "no key" : "key set")}'
+    ```
+
+    On the worker, also check that the leader answers on its VPN address, for
+    example `10.5.4.1`. The leader shows it with `ip -brief address show wg0`.
+
+    ```bash
+    ping -c3 10.5.4.1
+    ```
+
+Repeat steps 2 to 7 for the next worker. The key is saved in the WireGuard
+configuration and stays after a reboot.
+
+If step 6 fails, or the worker stays cut off, log in to the worker on its
+public address and remove the key from its only link:
+
+```bash
+wg set wg0 peer "$(wg show wg0 peers)" preshared-key /dev/null && wg-quick save wg0
+```
+
+The worker is still marked, so it turns the key on again the next time its
+routes change. Run step 6 again, or undo all the changes for worker `N`:
+
+1.  On the worker, run the command above.
+2.  On the leader, remove the key from the link to the worker, and the mark:
+
+    ```bash
+    wg set wg0 peer "$(redis-cli --raw HGET node/N/vpn public_key)" preshared-key /dev/null && wg-quick save wg0
+    redis-cli HDEL node/N/vpn psk
+    ```
+
+Removing the mark alone does not remove the key from the link.
 
 ## Check the key exchange {#check-key-exchange}
 

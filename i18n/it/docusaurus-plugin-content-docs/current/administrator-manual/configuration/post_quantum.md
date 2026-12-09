@@ -229,18 +229,122 @@ essa.
 - **Nodi esistenti**: continuano a funzionare senza la chiave pre-condivisa. Un
   aggiornamento non la aggiunge, perché entrambi gli estremi di un collegamento
   devono cambiare insieme. Un nodo non può essere rimosso e aggiunto di nuovo
-  per ottenere la chiave. Verrà pubblicata una procedura per aggiungerla a
-  mano.
+  per ottenere la chiave: aggiungila a mano, come spiegato in
+  [Aggiungere la chiave ai nodi esistenti](#cluster-vpn-existing-nodes).
+
+### Aggiungere la chiave ai nodi esistenti {#cluster-vpn-existing-nodes}
+
+La VPN è a stella: ogni nodo worker ha un solo collegamento, verso il leader.
+Un collegamento con la chiave su un solo estremo smette di funzionare. Il
+worker scopre che deve usare la chiave, e la chiave stessa, dalla sua copia del
+database del cluster, che viaggia dentro quello stesso collegamento. Quindi il
+worker deve averle entrambe nella sua copia prima che uno dei due estremi
+attivi la chiave.
 
 :::warning
 
-Non aggiungere a mano una chiave pre-condivisa ai nodi esistenti senza quella
-procedura. L'ordine conta: il leader deve aspettarsi la chiave prima che il
-nodo worker la usi. Se il worker la usa per primo, perde la connessione con il
-leader, smette di ricevere task e aggiornamenti del database, e serve l'accesso
-alla console per ripararlo.
+Segui i passi nell'ordine indicato, un worker alla volta. Se un estremo del
+collegamento usa la chiave e l'altro no, il worker perde la connessione con il
+leader. Smette di ricevere task e aggiornamenti del database finché non lo
+ripari dal suo indirizzo pubblico.
 
 :::
+
+Prima di iniziare:
+
+- aggiorna ogni nodo all'ultima versione del core. Un nodo con un core più
+  vecchio perde la chiave dopo un cambio di leader;
+- verifica di poter accedere in SSH a ogni nodo dal suo indirizzo pubblico, non
+  attraverso la VPN, per riparare un collegamento se serve;
+- scegli un momento tranquillo: ogni worker perde il cluster per qualche
+  secondo.
+
+Non mostrare né condividere mai la chiave: non mostrare il file
+`/etc/nethserver/wg0.psk` e non incollare l'output di `wg showconf` in ticket o
+chat.
+
+1.  Sul leader, una volta sola: crea la chiave del cluster, se il cluster non ne
+    ha una, e marca il leader stesso. Per ora i collegamenti non cambiano.
+
+    ```bash
+    runagent -m cluster python3 -c 'import os, agent, cluster.vpn; rdb = agent.redis_connect(privileged=True); cluster.vpn.ensure_psk(rdb); rdb.hset("node/" + os.environ["NODE_ID"] + "/vpn", "psk", "1")'
+    ```
+
+2.  Per ogni worker, trova il suo ID nodo, mostrato nella pagina `Nodes`. Puoi
+    anche eseguire questo comando sul worker:
+
+    ```bash
+    runagent -m cluster printenv NODE_ID
+    ```
+
+    Nei passi successivi, sostituisci `N` con quel numero.
+
+3.  Sul leader, marca il worker. Non eseguire ancora `apply-vpn-routes`.
+
+    ```bash
+    redis-cli HSET node/N/vpn psk 1
+    ```
+
+4.  Sul worker, verifica che la sua copia del database abbia il marcatore e la
+    chiave:
+
+    ```bash
+    runagent -m cluster python3 -c 'import agent; r = agent.redis_connect(use_replica=True, privileged=True); print(r.hget("node/N/vpn", "psk"), r.exists("private/nodes/vpn_psk"))'
+    ```
+
+    L'output deve essere `1 1`. Se non lo è, aspetta qualche secondo ed esegui di
+    nuovo il comando. Non andare avanti finché non stampa `1 1`.
+
+5.  Sul worker, attiva la chiave. Il collegamento con il leader si ferma.
+
+    ```bash
+    apply-vpn-routes
+    ```
+
+6.  Sul leader, attiva la chiave. Il collegamento torna entro pochi secondi.
+
+    ```bash
+    apply-vpn-routes
+    ```
+
+7.  Verifica il collegamento su entrambi i nodi. L'ultimo handshake deve essere
+    di pochi secondi fa, e la chiave deve essere impostata:
+
+    ```bash
+    wg show wg0 | grep -E 'peer|latest handshake'
+    wg show wg0 preshared-keys | awk '{print $1, ($2 == "(none)" ? "no key" : "key set")}'
+    ```
+
+    Sul worker, verifica anche che il leader risponda sul suo indirizzo VPN, per
+    esempio `10.5.4.1`. Il leader lo mostra con `ip -brief address show wg0`.
+
+    ```bash
+    ping -c3 10.5.4.1
+    ```
+
+Ripeti i passi da 2 a 7 per il worker successivo. La chiave è salvata nella
+configurazione di WireGuard e resta dopo un riavvio.
+
+Se il passo 6 fallisce, o il worker resta isolato, accedi al worker dal suo
+indirizzo pubblico e togli la chiave dal suo unico collegamento:
+
+```bash
+wg set wg0 peer "$(wg show wg0 peers)" preshared-key /dev/null && wg-quick save wg0
+```
+
+Il worker resta marcato, quindi riattiva la chiave la prossima volta che le sue
+rotte cambiano. Esegui di nuovo il passo 6, oppure annulla tutte le modifiche
+per il worker `N`:
+
+1.  Sul worker, esegui il comando qui sopra.
+2.  Sul leader, togli la chiave dal collegamento con il worker, e il marcatore:
+
+    ```bash
+    wg set wg0 peer "$(redis-cli --raw HGET node/N/vpn public_key)" preshared-key /dev/null && wg-quick save wg0
+    redis-cli HDEL node/N/vpn psk
+    ```
+
+Togliere solo il marcatore non toglie la chiave dal collegamento.
 
 ## Verificare lo scambio di chiavi {#check-key-exchange}
 
