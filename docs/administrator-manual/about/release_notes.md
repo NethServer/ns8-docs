@@ -134,7 +134,7 @@ NethServer 8 releases
 
   Make sure the node is running on Debian 12, then fix APT references and upgrade the system:
 
-      sed -i 's/bookworm/trixie/' /etc/apt/sources.list /etc/apt/sources.list.d/*
+      sed -i 's/bookworm/trixie/g' /etc/apt/sources.list /etc/apt/sources.list.d/*
       apt update && apt full-upgrade -y
 
   If asked, restart services and keep local config file versions.
