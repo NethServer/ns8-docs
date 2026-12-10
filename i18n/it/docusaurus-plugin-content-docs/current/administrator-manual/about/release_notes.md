@@ -134,7 +134,7 @@ Rilasci di NethServer 8
 
   Assicurarsi che il nodo stia utilizzando Debian 12, quindi correggere i riferimenti APT e aggiornare il sistema:
 
-      sed -i 's/bookworm/trixie/' /etc/apt/sources.list /etc/apt/sources.list.d/*
+      sed -i 's/bookworm/trixie/g' /etc/apt/sources.list /etc/apt/sources.list.d/*
       apt update && apt full-upgrade -y
 
   Se richiesto, riavviare i servizi e mantenere le versioni dei file di configurazione locali.
