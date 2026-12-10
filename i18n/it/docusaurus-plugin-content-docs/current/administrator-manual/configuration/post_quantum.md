@@ -66,10 +66,12 @@ Per cambiare un nodo esistente, esegui come `root`:
 
 ```bash
 update-crypto-policies --set DEFAULT:PQ
+systemctl restart sshd
 ```
 
-I servizi leggono la nuova policy quando ripartono. Riavvia il nodo in un
-momento adatto, per esempio in una finestra di manutenzione, poi
+SSH usa subito la nuova policy: le sessioni aperte restano aperte. Gli altri
+servizi leggono la nuova policy quando ripartono: riavvia il nodo in un momento
+adatto, per esempio in una finestra di manutenzione. Poi
 [verifica lo scambio di chiavi](#check-key-exchange).
 
 Per tornare indietro, imposta la vecchia policy, per esempio `DEFAULT`, e
@@ -109,9 +111,6 @@ Prima di iniziare:
 - ogni nodo deve essere acceso;
 - scegli un momento tranquillo: la VPN può fermarsi per qualche secondo.
 
-Non condividere mai il file `/etc/nethserver/wg0.psk` né l'output di
-`wg showconf`.
-
 :::
 
 1.  Sul leader, esegui questo comando. Non stampa niente.
@@ -128,35 +127,12 @@ Non condividere mai il file `/etc/nethserver/wg0.psk` né l'output di
     EOF
     ```
 
-2.  Aspetta circa 30 secondi, poi verifica sul leader. Ogni riga inizia con
-    l'indirizzo VPN di un worker, per esempio `10.5.4.2/32`. Ogni worker deve
-    mostrare `key set` e un handshake di pochi secondi fa:
-
-    ```bash
-    wg show wg0 dump | awk -v now="$(date +%s)" 'NR > 1 {print $4, ($2 == "(none)" ? "no key" : "key set"), "handshake", ($5 == 0 ? "never" : (now - $5) "s ago")}'
-    ```
+2.  Aspetta circa 30 secondi, poi esegui `wg show wg0` sul leader. Elenca un
+    `peer` per ogni worker, con il suo indirizzo VPN in `allowed ips`, per
+    esempio `10.5.4.2/32`. Ogni peer deve mostrare `preshared key: (hidden)` e
+    un `latest handshake` di pochi secondi fa.
 
 La chiave resta dopo un riavvio.
-
-Per annullare la modifica su tutto il cluster:
-
-1.  Sul leader:
-
-    ```bash
-    runagent -m cluster python3 -c 'import agent; r = agent.redis_connect(privileged=True); [r.hdel(k, "psk") for k in r.scan_iter("node/*/vpn")]'
-    for peer in $(wg show wg0 peers); do wg set wg0 peer "$peer" preshared-key /dev/null; done
-    wg-quick save wg0
-    ```
-
-2.  Su ogni worker, dal suo indirizzo pubblico:
-
-    ```bash
-    wg set wg0 peer "$(wg show wg0 peers)" preshared-key /dev/null && wg-quick save wg0
-    ```
-
-Esegui entrambe le parti. Il comando del worker da solo dura solo fino al
-prossimo aggiornamento delle rotte, perché il worker è ancora marcato per usare
-la chiave. La chiave resta salvata: viene usata di nuovo se la riattivi.
 
 ## Verificare lo scambio di chiavi {#check-key-exchange}
 
