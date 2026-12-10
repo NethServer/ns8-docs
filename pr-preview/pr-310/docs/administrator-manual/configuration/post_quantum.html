@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.1">
 <title data-rh="true">Post-quantum cryptography | NethServer 8 documentation</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://docs.nethserver.org/pr-preview/pr-310/img/docusaurus-social-card.jpg"><meta data-rh="true" name="twitter:image" content="https://docs.nethserver.org/pr-preview/pr-310/img/docusaurus-social-card.jpg"><meta data-rh="true" property="og:url" content="https://docs.nethserver.org/pr-preview/pr-310/docs/administrator-manual/configuration/post_quantum"><meta data-rh="true" property="og:locale" content="en_US"><meta data-rh="true" property="og:locale:alternate" content="it_IT"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Post-quantum cryptography | NethServer 8 documentation"><meta data-rh="true" name="description" content="post-quantum-cryptography}"><meta data-rh="true" property="og:description" content="post-quantum-cryptography}"><link data-rh="true" rel="icon" href="/pr-preview/pr-310/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://docs.nethserver.org/pr-preview/pr-310/docs/administrator-manual/configuration/post_quantum"><link data-rh="true" rel="alternate" href="https://docs.nethserver.org/pr-preview/pr-310/docs/administrator-manual/configuration/post_quantum" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://docs.nethserver.org/pr-preview/pr-310/it/docs/administrator-manual/configuration/post_quantum" hreflang="it-IT"><link data-rh="true" rel="alternate" href="https://docs.nethserver.org/pr-preview/pr-310/docs/administrator-manual/configuration/post_quantum" hreflang="x-default"><link data-rh="true" rel="preconnect" href="https://SVYGK2UNEY-dsn.algolia.net" crossorigin="anonymous"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Post-quantum cryptography","item":"https://docs.nethserver.org/pr-preview/pr-310/docs/administrator-manual/configuration/post_quantum"}]}</script><link rel="search" type="application/opensearchdescription+xml" title="NethServer 8 documentation" href="/pr-preview/pr-310/opensearch.xml"><link rel="stylesheet" href="/pr-preview/pr-310/assets/css/styles.c61e80aa.css">
-<script src="/pr-preview/pr-310/assets/js/runtime~main.391b96c7.js" defer="defer"></script>
+<script src="/pr-preview/pr-310/assets/js/runtime~main.ce6708a2.js" defer="defer"></script>
 <script src="/pr-preview/pr-310/assets/js/main.f7ef99f2.js" defer="defer"></script>
 </head>
 <body>
@@ -95,9 +95,10 @@ tools like <code>dnf</code>. The <code>DEFAULT</code> policy has no post-quantum
 <code>LEGACY</code> policy of some cloud images allows: update very old SSH clients. DSA
 keys and RSA keys smaller than 2048 bit stop working.</p>
 <p>To change an existing node, run as <code>root</code>:</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">update-crypto-policies --set DEFAULT:PQ</span><br></div></code></pre></div></div>
-<p>Services read the new policy when they start again. Reboot the node at a good
-moment, for example in a maintenance window, then
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">update-crypto-policies --set DEFAULT:PQ</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">systemctl restart sshd</span><br></div></code></pre></div></div>
+<p>SSH uses the new policy at once: open sessions stay open. Other services read
+the new policy when they start again: reboot the node at a good moment, for
+example in a maintenance window. Then
 <a href="#check-key-exchange" class="">check the key exchange</a>.</p>
 <p>To go back, set the old policy, for example <code>DEFAULT</code>, and reboot:</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">update-crypto-policies --set DEFAULT</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">systemctl reboot</span><br></div></code></pre></div></div>
@@ -119,34 +120,20 @@ you do not need to go one worker at a time.</p>
 menu, select <code>Core applications</code> and click <strong>Update core</strong>;</li>
 <li class="">every node must be on;</li>
 <li class="">choose a quiet moment: the VPN can stop for a few seconds.</li>
-</ul><p>Never share the file <code>/etc/nethserver/wg0.psk</code> or the output of <code>wg showconf</code>.</p></div></div>
+</ul></div></div>
 <ol>
 <li class="">
 <p>On the leader, run this command. It prints nothing.</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">runagent -m cluster python3 - &lt;&lt;&#x27;EOF&#x27;</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">import json, time, agent, cluster.vpn</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">rdb = agent.redis_connect(privileged=True)</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">cluster.vpn.ensure_psk(rdb)</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">for vpn_key in rdb.scan_iter(&#x27;node/*/vpn&#x27;):</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">    rdb.hset(vpn_key, &#x27;psk&#x27;, &#x27;1&#x27;)</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">time.sleep(5)  # let the workers&#x27; Redis copies catch up</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">rdb.publish(&#x27;cluster/event/vpn-changed&#x27;, json.dumps({}))</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">EOF</span><br></div></code></pre></div></div>
 </li>
 <li class="">
-<p>Wait about 30 seconds, then check on the leader. Each line starts with the
-VPN address of a worker, for example <code>10.5.4.2/32</code>. Each worker must show
-<code>key set</code> and a handshake a few seconds old:</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">wg show wg0 dump | awk -v now=&quot;$(date +%s)&quot; &#x27;NR &gt; 1 {print $4, ($2 == &quot;(none)&quot; ? &quot;no key&quot; : &quot;key set&quot;), &quot;handshake&quot;, ($5 == 0 ? &quot;never&quot; : (now - $5) &quot;s ago&quot;)}&#x27;</span><br></div></code></pre></div></div>
+<p>Wait about 30 seconds, then run <code>wg show wg0</code> on the leader. It lists one
+<code>peer</code> for each worker, with its VPN address in <code>allowed ips</code>, for example
+<code>10.5.4.2/32</code>. Each peer must show <code>preshared key: (hidden)</code> and a
+<code>latest handshake</code> a few seconds old.</p>
 </li>
 </ol>
 <p>The key stays after a reboot.</p>
-<p>To undo the change for the whole cluster:</p>
-<ol>
-<li class="">
-<p>On the leader:</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">runagent -m cluster python3 -c &#x27;import agent; r = agent.redis_connect(privileged=True); [r.hdel(k, &quot;psk&quot;) for k in r.scan_iter(&quot;node/*/vpn&quot;)]&#x27;</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">for peer in $(wg show wg0 peers); do wg set wg0 peer &quot;$peer&quot; preshared-key /dev/null; done</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">wg-quick save wg0</span><br></div></code></pre></div></div>
-</li>
-<li class="">
-<p>On each worker, on its public address:</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">wg set wg0 peer &quot;$(wg show wg0 peers)&quot; preshared-key /dev/null &amp;&amp; wg-quick save wg0</span><br></div></code></pre></div></div>
-</li>
-</ol>
-<p>Run both parts. The worker command alone lasts only until the next routes
-update, because the worker is still marked to use the key. The key stays
-saved: it is used again if you turn it back on.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="check-key-exchange">Check the key exchange<a href="#check-key-exchange" class="hash-link" aria-label="Direct link to Check the key exchange" title="Direct link to Check the key exchange" translate="no">​</a></h2>
 <p>From a computer with OpenSSL 3.5 or later, check the web interface and the mail
 ports. The output must show <code>X25519MLKEM768</code>. If it shows nothing, the server
