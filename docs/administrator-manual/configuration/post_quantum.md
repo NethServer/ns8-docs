@@ -31,8 +31,8 @@ This page does not cover NethVoice. See the
   recorded traffic stays safe. Post-quantum certificates and SSH host keys
   (ML-DSA) are not available yet.
 
-When you create keys and certificates, use RSA 4096 or ECDSA P-384. Avoid
-ECDSA P-256, Ed25519, RSA 2048 and DSA.
+As general advice, when you create keys and certificates, use RSA 4096 or
+ECDSA P-384. Avoid ECDSA P-256, Ed25519, RSA 2048 and DSA.
 
 ## Status in NethServer 8 {#status}
 
@@ -45,7 +45,7 @@ ECDSA P-256, Ed25519, RSA 2048 and DSA.
 | SSH and system tools on Rocky Linux 9 | New nodes: yes. Existing nodes: no | [Change the crypto policy](#rocky-linux-9) |
 | Cluster VPN: user directory, Redis, logs and metrics between nodes | New nodes: yes. Existing nodes: no | [Add the VPN key](#cluster-vpn-existing-nodes) |
 | Samba Active Directory, LDAPS (port 636) | No, and no setting adds it | Use an RSA 4096 or ECDSA P-384 certificate |
-| WebTop connections to other servers (Java 8) | No | Nothing: inside the cluster they use the VPN or stay on the node |
+| WebTop connections to other servers | No | Nothing: inside the cluster they use the VPN or stay on the node |
 
 ## SSH and system tools on Rocky Linux 9 {#rocky-linux-9}
 
@@ -60,37 +60,15 @@ The installer sets `DEFAULT:PQ` on new nodes whose policy is `DEFAULT` or
 `LEGACY` policy of some cloud images allows: update very old SSH clients. DSA
 keys and RSA keys smaller than 2048 bit stop working.
 
-To change an existing node, run these steps as `root`, one node at a time:
+To change an existing node, run as `root`:
 
-1.  Check the current policy and the SSH keys that log in. The `grep` command
-    must print nothing: a local SSH setting overrides the policy.
+```bash
+update-crypto-policies --set DEFAULT:PQ
+```
 
-    ```bash
-    update-crypto-policies --show
-    grep -ri -E "kexalgorithms|ciphers|macs|hostkeyalgorithms|pubkeyaccepted" /etc/ssh/sshd_config /etc/ssh/sshd_config.d/
-    ssh-keygen -lf /root/.ssh/authorized_keys
-    ```
-
-2.  Keep your SSH session open. Start a timer that puts back the old policy
-    after 15 minutes, in case you lose access, then set the new policy:
-
-    ```bash
-    OLD=$(update-crypto-policies --show)
-    systemd-run --unit=pq-revert --on-active=15min /bin/sh -c "update-crypto-policies --set $OLD && systemctl restart sshd"
-    update-crypto-policies --set DEFAULT:PQ
-    systemctl restart sshd
-    ```
-
-3.  From a second terminal, open a new SSH session and
-    [check the key exchange](#check-key-exchange).
-
-4.  If it works, stop the timer and reboot, so that every service reads the
-    new policy. After the reboot, `systemctl --failed` must list nothing.
-
-    ```bash
-    systemctl stop pq-revert.timer
-    systemctl reboot
-    ```
+Services read the new policy when they start again. Reboot the node at a good
+moment, for example in a maintenance window, then
+[check the key exchange](#check-key-exchange).
 
 To go back, set the old policy, for example `DEFAULT`, and reboot:
 
@@ -122,21 +100,12 @@ you do not need to go one worker at a time.
 
 Before you start:
 
-<!-- TODO(ns8-core#1441): check the core release that includes the cluster VPN key before merging -->
-<!-- NOTE(ns8-core#1441): the command turns the key on for every node, also for nodes that are off or on an older core, which then need the recovery below. If the core one day skips those nodes and lists them, drop the recovery and say "run the command again when the node is back" -->
-
-- every node must run the release that includes the cluster VPN key. Go to
-  `Software Center`, open the three-dots menu, select `Core applications` and
-  click **Update core**: it updates every node. The same page shows the core
-  version of each node;
-- make sure every node is on. A node with an older core, or switched off,
-  loses the leader and does not come back by itself: see the recovery below;
-- make sure you can log in with SSH to every node on its public address, to
-  repair a node if needed;
+- update the core of every node: go to `Software Center`, open the three-dots
+  menu, select `Core applications` and click **Update core**;
+- every node must be on;
 - choose a quiet moment: the VPN can stop for a few seconds.
 
-Never print or share the key: do not show the file `/etc/nethserver/wg0.psk`,
-and do not paste the output of `wg showconf` in tickets or chats.
+Never share the file `/etc/nethserver/wg0.psk` or the output of `wg showconf`.
 
 :::
 
@@ -164,26 +133,7 @@ and do not paste the output of `wg showconf` in tickets or chats.
 
 The key stays after a reboot.
 
-If a worker stays cut off, for example because it was off during the change,
-its copy of the cluster database is old. Let it connect once without the key:
-
-1.  On the worker, print its VPN public key:
-
-    ```bash
-    wg show wg0 public-key
-    ```
-
-2.  On the leader, remove the key for that worker only. Replace `WORKER_KEY`
-    with the output of step 1:
-
-    ```bash
-    wg set wg0 peer WORKER_KEY preshared-key /dev/null
-    ```
-
-3.  On the worker, wait about 30 seconds, then run `apply-vpn-routes`.
-4.  On the leader, run `apply-vpn-routes`.
-
-If the link still does not come back, undo the change for the whole cluster:
+To undo the change for the whole cluster:
 
 1.  On the leader:
 
