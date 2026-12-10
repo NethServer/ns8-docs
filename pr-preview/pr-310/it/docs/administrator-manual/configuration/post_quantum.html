@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.1">
 <title data-rh="true">Crittografia post-quantistica | NethServer 8 documentation</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://docs.nethserver.org/pr-preview/pr-310/it/img/docusaurus-social-card.jpg"><meta data-rh="true" name="twitter:image" content="https://docs.nethserver.org/pr-preview/pr-310/it/img/docusaurus-social-card.jpg"><meta data-rh="true" property="og:url" content="https://docs.nethserver.org/pr-preview/pr-310/it/docs/administrator-manual/configuration/post_quantum"><meta data-rh="true" property="og:locale" content="it_IT"><meta data-rh="true" property="og:locale:alternate" content="en_US"><meta data-rh="true" name="docusaurus_locale" content="it"><meta data-rh="true" name="docsearch:language" content="it"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Crittografia post-quantistica | NethServer 8 documentation"><meta data-rh="true" name="description" content="post-quantum-cryptography}"><meta data-rh="true" property="og:description" content="post-quantum-cryptography}"><link data-rh="true" rel="icon" href="/pr-preview/pr-310/it/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://docs.nethserver.org/pr-preview/pr-310/it/docs/administrator-manual/configuration/post_quantum"><link data-rh="true" rel="alternate" href="https://docs.nethserver.org/pr-preview/pr-310/docs/administrator-manual/configuration/post_quantum" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://docs.nethserver.org/pr-preview/pr-310/it/docs/administrator-manual/configuration/post_quantum" hreflang="it-IT"><link data-rh="true" rel="alternate" href="https://docs.nethserver.org/pr-preview/pr-310/docs/administrator-manual/configuration/post_quantum" hreflang="x-default"><link data-rh="true" rel="preconnect" href="https://SVYGK2UNEY-dsn.algolia.net" crossorigin="anonymous"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Crittografia post-quantistica","item":"https://docs.nethserver.org/pr-preview/pr-310/it/docs/administrator-manual/configuration/post_quantum"}]}</script><link rel="search" type="application/opensearchdescription+xml" title="NethServer 8 documentation" href="/pr-preview/pr-310/it/opensearch.xml"><link rel="stylesheet" href="/pr-preview/pr-310/it/assets/css/styles.c61e80aa.css">
-<script src="/pr-preview/pr-310/it/assets/js/runtime~main.6581af99.js" defer="defer"></script>
+<script src="/pr-preview/pr-310/it/assets/js/runtime~main.8f8910be.js" defer="defer"></script>
 <script src="/pr-preview/pr-310/it/assets/js/main.fe21ba4b.js" defer="defer"></script>
 </head>
 <body>
@@ -32,8 +32,8 @@ le chiavi host SSH. Per falsificarla serve un computer quantistico durante la
 connessione, quindi il traffico registrato resta al sicuro. Certificati e
 chiavi host SSH post-quantistici (ML-DSA) non sono ancora disponibili.</li>
 </ul>
-<p>Quando crei chiavi e certificati, usa RSA 4096 o ECDSA P-384. Evita ECDSA
-P-256, Ed25519, RSA 2048 e DSA.</p>
+<p>Come consiglio generale, quando crei chiavi e certificati, usa RSA 4096 o
+ECDSA P-384. Evita ECDSA P-256, Ed25519, RSA 2048 e DSA.</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="status">Stato in NethServer 8<a href="#status" class="hash-link" aria-label="Link diretto a Stato in NethServer 8" title="Link diretto a Stato in NethServer 8" translate="no">​</a></h2>
 
 
@@ -85,7 +85,7 @@ P-256, Ed25519, RSA 2048 e DSA.</p>
 
 
 
-<table><thead><tr><th>Connessione</th><th>Scambio di chiavi post-quantistico</th><th>Cosa fare</th></tr></thead><tbody><tr><td>Interfaccia web e applicazioni web (porta 443)</td><td>Sì</td><td>Niente</td></tr><tr><td>Posta: SMTP e IMAP</td><td>Sì, quando il client o l&#x27;altro server lo supporta</td><td>Niente</td></tr><tr><td>Applicazioni che si collegano ad altri server, come i backup</td><td>Sì, quando l&#x27;altro server lo supporta</td><td>Niente</td></tr><tr><td>SSH e strumenti di sistema su Debian 13</td><td>Sì</td><td>Niente</td></tr><tr><td>SSH e strumenti di sistema su Rocky Linux 9</td><td>Nuovi nodi: sì. Nodi esistenti: no</td><td><a href="#rocky-linux-9" class="">Cambia la crypto policy</a></td></tr><tr><td>VPN del cluster: directory utenti, Redis, log e metriche tra i nodi</td><td>Nuovi nodi: sì. Nodi esistenti: no</td><td><a href="#cluster-vpn-existing-nodes" class="">Aggiungi la chiave VPN</a></td></tr><tr><td>Samba Active Directory, LDAPS (porta 636)</td><td>No, e nessuna impostazione lo aggiunge</td><td>Usa un certificato RSA 4096 o ECDSA P-384</td></tr><tr><td>Connessioni di WebTop ad altri server (Java 8)</td><td>No</td><td>Niente: dentro il cluster usano la VPN o restano sul nodo</td></tr></tbody></table>
+<table><thead><tr><th>Connessione</th><th>Scambio di chiavi post-quantistico</th><th>Cosa fare</th></tr></thead><tbody><tr><td>Interfaccia web e applicazioni web (porta 443)</td><td>Sì</td><td>Niente</td></tr><tr><td>Posta: SMTP e IMAP</td><td>Sì, quando il client o l&#x27;altro server lo supporta</td><td>Niente</td></tr><tr><td>Applicazioni che si collegano ad altri server, come i backup</td><td>Sì, quando l&#x27;altro server lo supporta</td><td>Niente</td></tr><tr><td>SSH e strumenti di sistema su Debian 13</td><td>Sì</td><td>Niente</td></tr><tr><td>SSH e strumenti di sistema su Rocky Linux 9</td><td>Nuovi nodi: sì. Nodi esistenti: no</td><td><a href="#rocky-linux-9" class="">Cambia la crypto policy</a></td></tr><tr><td>VPN del cluster: directory utenti, Redis, log e metriche tra i nodi</td><td>Nuovi nodi: sì. Nodi esistenti: no</td><td><a href="#cluster-vpn-existing-nodes" class="">Aggiungi la chiave VPN</a></td></tr><tr><td>Samba Active Directory, LDAPS (porta 636)</td><td>No, e nessuna impostazione lo aggiunge</td><td>Usa un certificato RSA 4096 o ECDSA P-384</td></tr><tr><td>Connessioni di WebTop ad altri server</td><td>No</td><td>Niente: dentro il cluster usano la VPN o restano sul nodo</td></tr></tbody></table>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="rocky-linux-9">SSH e strumenti di sistema su Rocky Linux 9<a href="#rocky-linux-9" class="hash-link" aria-label="Link diretto a SSH e strumenti di sistema su Rocky Linux 9" title="Link diretto a SSH e strumenti di sistema su Rocky Linux 9" translate="no">​</a></h2>
 <p>Su Rocky Linux 9 la <strong>crypto policy</strong> stabilisce gli algoritmi di SSH e degli
 strumenti di sistema come <code>dnf</code>. La policy <code>DEFAULT</code> non ha lo scambio di
@@ -96,29 +96,11 @@ container e ignorano la policy.</p>
 <p><code>DEFAULT:PQ</code> rifiuta i cifrari CBC di SSH e lo scambio di chiavi SHA-1, che la
 policy <code>LEGACY</code> di alcune immagini cloud permette: aggiorna i client SSH molto
 vecchi. Le chiavi DSA e le chiavi RSA sotto i 2048 bit smettono di funzionare.</p>
-<p>Per cambiare un nodo esistente, esegui questi passi come <code>root</code>, un nodo alla
-volta:</p>
-<ol>
-<li class="">
-<p>Controlla la policy attuale e le chiavi SSH che accedono. Il comando <code>grep</code>
-non deve stampare niente: un&#x27;impostazione SSH locale prevale sulla policy.</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">update-crypto-policies --show</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">grep -ri -E &quot;kexalgorithms|ciphers|macs|hostkeyalgorithms|pubkeyaccepted&quot; /etc/ssh/sshd_config /etc/ssh/sshd_config.d/</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">ssh-keygen -lf /root/.ssh/authorized_keys</span><br></div></code></pre></div></div>
-</li>
-<li class="">
-<p>Tieni aperta la sessione SSH. Avvia un timer che rimette la vecchia policy
-dopo 15 minuti, nel caso tu perda l&#x27;accesso, poi imposta la nuova policy:</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">OLD=$(update-crypto-policies --show)</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">systemd-run --unit=pq-revert --on-active=15min /bin/sh -c &quot;update-crypto-policies --set $OLD &amp;&amp; systemctl restart sshd&quot;</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">update-crypto-policies --set DEFAULT:PQ</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">systemctl restart sshd</span><br></div></code></pre></div></div>
-</li>
-<li class="">
-<p>Da un secondo terminale, apri una nuova sessione SSH e
+<p>Per cambiare un nodo esistente, esegui come <code>root</code>:</p>
+<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">update-crypto-policies --set DEFAULT:PQ</span><br></div></code></pre></div></div>
+<p>I servizi leggono la nuova policy quando ripartono. Riavvia il nodo in un
+momento adatto, per esempio in una finestra di manutenzione, poi
 <a href="#check-key-exchange" class="">verifica lo scambio di chiavi</a>.</p>
-</li>
-<li class="">
-<p>Se funziona, ferma il timer e riavvia, così ogni servizio legge la nuova
-policy. Dopo il riavvio, <code>systemctl --failed</code> non deve elencare niente.</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">systemctl stop pq-revert.timer</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">systemctl reboot</span><br></div></code></pre></div></div>
-</li>
-</ol>
 <p>Per tornare indietro, imposta la vecchia policy, per esempio <code>DEFAULT</code>, e
 riavvia:</p>
 <div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">update-crypto-policies --set DEFAULT</span><br></div><div class="token-line" style="color:#393A34"><span class="token plain">systemctl reboot</span><br></div></code></pre></div></div>
@@ -137,18 +119,12 @@ sotto.</p>
 <p>Un solo comando sul leader attiva la chiave su tutti i nodi nello stesso
 momento: non serve procedere un worker alla volta.</p>
 <div class="theme-admonition theme-admonition-warning admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>avviso</div><div class="admonitionContent_BuS1"><p>Prima di iniziare:</p><ul>
-<li class="">ogni nodo deve avere la release che include la chiave della VPN del cluster.
-Vai in <code>Software Center</code>, apri il menu a tre punti, seleziona
-<code>Core applications</code> e clicca su <strong>Update core</strong>: aggiorna tutti i nodi. La
-stessa pagina mostra la versione del core di ogni nodo;</li>
-<li class="">verifica che ogni nodo sia acceso. Un nodo con un core più vecchio, o spento,
-perde il leader e non torna da solo: vedi il ripristino qui sotto;</li>
-<li class="">verifica di poter accedere in SSH a ogni nodo dal suo indirizzo pubblico, per
-riparare un nodo se serve;</li>
+<li class="">aggiorna il core di ogni nodo: vai in <code>Software Center</code>, apri il menu a tre
+punti, seleziona <code>Core applications</code> e clicca su <strong>Update core</strong>;</li>
+<li class="">ogni nodo deve essere acceso;</li>
 <li class="">scegli un momento tranquillo: la VPN può fermarsi per qualche secondo.</li>
-</ul><p>Non mostrare né condividere mai la chiave: non mostrare il file
-<code>/etc/nethserver/wg0.psk</code> e non incollare l&#x27;output di <code>wg showconf</code> in ticket o
-chat.</p></div></div>
+</ul><p>Non condividere mai il file <code>/etc/nethserver/wg0.psk</code> né l&#x27;output di
+<code>wg showconf</code>.</p></div></div>
 <ol>
 <li class="">
 <p>Sul leader, esegui questo comando. Non stampa niente.</p>
@@ -162,27 +138,7 @@ mostrare <code>key set</code> e un handshake di pochi secondi fa:</p>
 </li>
 </ol>
 <p>La chiave resta dopo un riavvio.</p>
-<p>Se un worker resta isolato, per esempio perché era spento durante la modifica,
-la sua copia del database del cluster è vecchia. Lascialo connettere una volta
-senza la chiave:</p>
-<ol>
-<li class="">
-<p>Sul worker, stampa la sua chiave pubblica VPN:</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">wg show wg0 public-key</span><br></div></code></pre></div></div>
-</li>
-<li class="">
-<p>Sul leader, togli la chiave solo per quel worker. Sostituisci <code>WORKER_KEY</code>
-con l&#x27;output del passo 1:</p>
-<div class="language-bash codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-bash codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><div class="token-line" style="color:#393A34"><span class="token plain">wg set wg0 peer WORKER_KEY preshared-key /dev/null</span><br></div></code></pre></div></div>
-</li>
-<li class="">
-<p>Sul worker, aspetta circa 30 secondi, poi esegui <code>apply-vpn-routes</code>.</p>
-</li>
-<li class="">
-<p>Sul leader, esegui <code>apply-vpn-routes</code>.</p>
-</li>
-</ol>
-<p>Se il collegamento ancora non torna, annulla la modifica per tutto il cluster:</p>
+<p>Per annullare la modifica su tutto il cluster:</p>
 <ol>
 <li class="">
 <p>Sul leader:</p>
