@@ -40,12 +40,14 @@ ECDSA P-384. Avoid ECDSA P-256, Ed25519, RSA 2048 and DSA.
 |---|---|---|
 | Web interface and web applications (port 443) | Yes | Nothing |
 | Mail: SMTP and IMAP | Yes, when the client or the other server supports it | Nothing |
-| Applications that connect to other servers, like backups | Yes, when the other server supports it | Nothing |
+| Applications that connect to other servers, like backups and imapsync | Yes, when the other server supports it | Nothing |
+| Chat: ejabberd (ports 5222, 5223, 5269, 5280, 5443) | Yes, when the client or the other server supports it | Nothing |
 | SSH and system tools on Debian 13 | Yes | Nothing |
 | SSH and system tools on Rocky Linux 9 | New nodes: yes. Existing nodes: no | [Change the crypto policy](#rocky-linux-9) |
 | Cluster VPN: user directory, Redis, logs and metrics between nodes | New nodes: yes. Existing nodes: no | [Add the VPN key](#cluster-vpn-existing-nodes) |
 | Samba Active Directory, LDAPS (port 636) | No, and no setting adds it | Use an RSA 4096 or ECDSA P-384 certificate |
 | WebTop connections to other servers | No | Nothing: inside the cluster they use the VPN or stay on the node |
+| Piler: restore by email and import from the mail server | No | Nothing: inside the cluster they use the VPN or stay on the node |
 
 ## SSH and system tools on Rocky Linux 9 {#rocky-linux-9}
 
