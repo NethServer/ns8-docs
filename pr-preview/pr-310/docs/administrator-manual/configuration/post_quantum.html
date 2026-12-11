@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="generator" content="Docusaurus v3.10.1">
 <title data-rh="true">Post-quantum cryptography | NethServer 8 documentation</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://docs.nethserver.org/pr-preview/pr-310/img/docusaurus-social-card.jpg"><meta data-rh="true" name="twitter:image" content="https://docs.nethserver.org/pr-preview/pr-310/img/docusaurus-social-card.jpg"><meta data-rh="true" property="og:url" content="https://docs.nethserver.org/pr-preview/pr-310/docs/administrator-manual/configuration/post_quantum"><meta data-rh="true" property="og:locale" content="en_US"><meta data-rh="true" property="og:locale:alternate" content="it_IT"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Post-quantum cryptography | NethServer 8 documentation"><meta data-rh="true" name="description" content="post-quantum-cryptography}"><meta data-rh="true" property="og:description" content="post-quantum-cryptography}"><link data-rh="true" rel="icon" href="/pr-preview/pr-310/img/favicon.ico"><link data-rh="true" rel="canonical" href="https://docs.nethserver.org/pr-preview/pr-310/docs/administrator-manual/configuration/post_quantum"><link data-rh="true" rel="alternate" href="https://docs.nethserver.org/pr-preview/pr-310/docs/administrator-manual/configuration/post_quantum" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://docs.nethserver.org/pr-preview/pr-310/it/docs/administrator-manual/configuration/post_quantum" hreflang="it-IT"><link data-rh="true" rel="alternate" href="https://docs.nethserver.org/pr-preview/pr-310/docs/administrator-manual/configuration/post_quantum" hreflang="x-default"><link data-rh="true" rel="preconnect" href="https://SVYGK2UNEY-dsn.algolia.net" crossorigin="anonymous"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Post-quantum cryptography","item":"https://docs.nethserver.org/pr-preview/pr-310/docs/administrator-manual/configuration/post_quantum"}]}</script><link rel="search" type="application/opensearchdescription+xml" title="NethServer 8 documentation" href="/pr-preview/pr-310/opensearch.xml"><link rel="stylesheet" href="/pr-preview/pr-310/assets/css/styles.c61e80aa.css">
-<script src="/pr-preview/pr-310/assets/js/runtime~main.73aae73f.js" defer="defer"></script>
+<script src="/pr-preview/pr-310/assets/js/runtime~main.84da873c.js" defer="defer"></script>
 <script src="/pr-preview/pr-310/assets/js/main.f7ef99f2.js" defer="defer"></script>
 </head>
 <body>
@@ -129,6 +129,9 @@ you do not need to go one worker at a time.</p>
 <li class="">update the core of every node: go to <code>Software Center</code>, open the three-dots
 menu, select <code>Core applications</code> and click <strong>Update core</strong>;</li>
 <li class="">every node must be on;</li>
+<li class="">no NethServer 7 node must be connected for a
+<a class="" href="/pr-preview/pr-310/docs/tutorial/migration">migration</a>: it can&#x27;t use the key and loses its
+VPN link. Complete the migration first;</li>
 <li class="">choose a quiet moment: the VPN can stop for a few seconds.</li>
 </ul></div></div>
 <ol>
