@@ -111,6 +111,9 @@ Prima di iniziare:
 - aggiorna il core di ogni nodo: vai in `Software Center`, apri il menu a tre
   punti, seleziona `Core applications` e clicca su **Update core**;
 - ogni nodo deve essere acceso;
+- nessun nodo NethServer 7 deve essere collegato per una
+  [migrazione](../../tutorial/migration.md): non può usare la chiave e perde il
+  collegamento VPN. Completa prima la migrazione;
 - scegli un momento tranquillo: la VPN può fermarsi per qualche secondo.
 
 :::
