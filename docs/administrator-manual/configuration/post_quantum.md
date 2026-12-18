@@ -19,7 +19,8 @@ existing nodes: this page explains what to change by hand.
 :::tip In short
 
 - Keep NethServer 8 and its applications up to date.
-- On Rocky Linux 9 nodes, [change the crypto policy](#rocky-linux-9).
+- On existing Rocky Linux 9 nodes, [change the crypto policy](#rocky-linux-9).
+- On existing clusters, [add the key to the cluster VPN](#cluster-vpn-existing-nodes).
 - When you create keys and certificates, use RSA 4096 or ECDSA P-384.
 
 :::
@@ -47,10 +48,10 @@ ECDSA P-384. Avoid ECDSA P-256, Ed25519, RSA 2048 and DSA.
 | Applications that connect to other servers, like backups and imapsync | Yes, when the other server supports it | Nothing |
 | Chat: ejabberd (ports 5222, 5223, 5269, 5280, 5443) | Yes, when the client or the other server supports it | Nothing |
 | SSH and system tools on Debian 13 | Yes | Nothing |
-| SSH and system tools on Rocky Linux 9 | No. New nodes: coming soon | [Change the crypto policy](#rocky-linux-9) |
-| Cluster VPN: user directory, Redis, logs and metrics between nodes | Not yet | Coming soon: see [Cluster VPN](#cluster-vpn) |
+| SSH and system tools on Rocky Linux 9 | New nodes: yes. Existing nodes: no | [Change the crypto policy](#rocky-linux-9) |
+| Cluster VPN: user directory, Redis, logs and metrics between nodes | New nodes: yes. Existing nodes: no | [Add the VPN key](#cluster-vpn-existing-nodes) |
 | Samba Active Directory, LDAPS (port 636) | No, and no setting adds it | Use an RSA 4096 or ECDSA P-384 certificate |
-| WebTop connections to other servers | No | Coming soon: inside the cluster they use the VPN or stay on the node |
+| WebTop connections to other servers | No | Nothing: inside the cluster they use the VPN or stay on the node |
 
 ## SSH and system tools on Rocky Linux 9 {#rocky-linux-9}
 
@@ -58,15 +59,14 @@ On Rocky Linux 9 the **crypto policy** sets the algorithms of SSH and of system
 tools like `dnf`. The `DEFAULT` policy has no post-quantum key exchange,
 `DEFAULT:PQ` adds it. Applications run in containers and ignore the policy.
 
-The installer will soon set `DEFAULT:PQ` on new nodes whose policy is `DEFAULT`
-or `LEGACY`, and leave other policies, like `FUTURE` or `FIPS`, alone. Until
-then, change new nodes too with the commands below.
+The installer sets `DEFAULT:PQ` on new nodes whose policy is `DEFAULT` or
+`LEGACY`, and leaves other policies, like `FUTURE` or `FIPS`, alone.
 
 `DEFAULT:PQ` refuses the SSH CBC ciphers and the SHA-1 key exchange, which the
 `LEGACY` policy of some cloud images allows: update very old SSH clients. DSA
 keys and RSA keys smaller than 2048 bits stop working.
 
-To change a node, run as `root`:
+To change an existing node, run as `root`:
 
 ```bash
 update-crypto-policies --set DEFAULT:PQ
@@ -88,11 +88,56 @@ systemctl reboot
 ## Cluster VPN {#cluster-vpn}
 
 Nodes talk through a WireGuard VPN, with the leader in the middle. WireGuard
-has no post-quantum key exchange, but a **preshared key** can protect the
+has no post-quantum key exchange, but a **preshared key** protects the
 recorded traffic.
 
-Support for the preshared key will be ready soon. This page will then explain
-how to turn it on for new and existing nodes.
+A node that [joins the cluster](cluster.md#add-node) gets the key
+automatically. Before you add a node or
+[promote a node to leader](cluster.md#node-promotion-section), update the core
+of the cluster.
+
+Existing nodes keep working without the key. A node can't be removed and
+joined again, so turn the key on with the command below.
+
+### Add the key to existing nodes {#cluster-vpn-existing-nodes}
+
+One command on the leader turns the key on for every node at the same time:
+you do not need to go one worker at a time.
+
+:::warning
+
+Before you start:
+
+- update the core of every node: go to `Software Center`, open the three-dots
+  menu, select `Core applications` and click **Update core**;
+- every node must be on;
+- no NethServer 7 node must be connected for a
+  [migration](../../tutorial/migration.md): it can't use the key and loses its
+  VPN link. Complete the migration first;
+- choose a quiet moment: the VPN can stop for a few seconds.
+
+:::
+
+1.  On the leader, run this command. It prints nothing.
+
+    ```bash
+    runagent -m cluster python3 - <<'EOF'
+    import json, time, agent, cluster.vpn
+    rdb = agent.redis_connect(privileged=True)
+    cluster.vpn.ensure_psk(rdb)
+    for vpn_key in rdb.scan_iter('node/*/vpn'):
+        rdb.hset(vpn_key, 'psk', '1')
+    time.sleep(5)  # let the workers' Redis copies catch up
+    rdb.publish('cluster/event/vpn-changed', json.dumps({}))
+    EOF
+    ```
+
+2.  Wait about 30 seconds, then run `wg show wg0` on the leader. It lists one
+    `peer` for each worker, with its VPN address in `allowed ips`, for example
+    `10.5.4.2/32`. Each peer must show `preshared key: (hidden)` and a
+    `latest handshake` a few seconds old.
+
+The key stays after a reboot.
 
 ## Check the key exchange {#check-key-exchange}
 
