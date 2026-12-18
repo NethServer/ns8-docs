@@ -68,6 +68,31 @@ Evitare le seguenti configurazioni:
 
 I container delle applicazioni ricevono una copia del file `/etc/resolv.conf` quando si avviano e non vedono le modifiche successive. Dopo aver cambiato i server DNS del nodo, [riavvia](modules.md#restart-application) le applicazioni che li usano. Per esempio, riavvia [Mail](../applications/mail.md#mail-outbound-connections), perché Postfix e Dovecot usano i server DNS del nodo.
 
+## Sincronizzazione dell'orario {#time-sync}
+
+L'orologio del nodo deve essere mantenuto sincronizzato con una fonte di
+orario affidabile. Un orario errato impedisce la validazione dei certificati
+TLS, il rilascio dei certificati Let's Encrypt, il funzionamento di protocolli
+di autenticazione come Kerberos e il corretto ordinamento di log e backup.
+
+Le distribuzioni Linux supportate attivano un client NTP in modo predefinito:
+`chronyd` su Rocky Linux e sulle altre derivate di RHEL 9, e
+`systemd-timesyncd` su Debian. Senza ulteriore configurazione usano il pool
+NTP pubblico della distribuzione, per esempio `2.rocky.pool.ntp.org` o
+`debian.pool.ntp.org`, oppure i server NTP annunciati dal DHCP. Mantenere
+attivo il client NTP e verificare che il nodo raggiunga i server NTP pubblici
+sulla porta UDP 123. Se la rete li blocca, configurare il client NTP per usare
+un server NTP locale.
+
+Per verificare lo stato della sincronizzazione, eseguire:
+
+```
+timedatectl
+```
+
+L'output deve contenere `System clock synchronized: yes` e
+`NTP service: active`.
+
 ## Configurazione DNS {#dns-reqs}
 
 Per garantire che i client di rete possano connettersi al nodo, il suo fully qualified domain name (FQDN) deve risolversi in un indirizzo IP instradabile tramite DNS. Registra l'FQDN con un record DNS di tipo A per gli indirizzi IPv4 e di tipo AAAA per gli indirizzi IPv6.
@@ -108,6 +133,7 @@ Un nodo NethServer 8 (NS8) richiede connettività di rete in uscita verso una se
 | Scopo | Nome host | Porta | Protocollo | Note |
 |----|----|----|----|----|
 | Risoluzione dei nomi | \<Indirizzo del server dei nomi\> | 53 | UDP/TCP | Indirizzo IP del server DNS primario e, opzionalmente, secondario |
+| Sincronizzazione dell'orario | \<Indirizzo del server NTP\> | 123 | UDP | Pool NTP pubblico della distribuzione Linux, oppure un server NTP locale. Vedi [Sincronizzazione dell'orario](#time-sync) |
 | VPN del cluster e comunicazione tra nodi | \<Indirizzo del nodo leader\> | 55820 | UDP | Traffico VPN tra nodi e del cluster |
 | API del leader amministratore del cluster | \<Indirizzo del nodo leader\> | 443 | HTTPS | Aggiunta di un nuovo worker al cluster |
 | Risoluzione dei mirror dei repository OS e NS8 | mirrorlist.nethserver.org | 80 | HTTP | Utilizzato per risolvere i mirror di Rocky Linux e NS8 |

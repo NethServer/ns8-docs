@@ -75,6 +75,31 @@ Avoid the following configurations:
 
 Application containers receive a copy of the `/etc/resolv.conf` file when they start, and do not see later changes to it. After you change the DNS servers of the node, [restart](modules.md#restart-application) the applications that use them. For example, restart [Mail](../applications/mail.md#mail-outbound-connections), because Postfix and Dovecot use the DNS servers of the node.
 
+## Time synchronization {#time-sync}
+
+The node clock must be kept synchronized with a reliable time source. A wrong
+clock breaks TLS certificate validation, the issuance of Let's Encrypt
+certificates, authentication protocols such as Kerberos, and the correct
+ordering of logs and backups.
+
+The supported Linux distributions enable an NTP client by default:
+`chronyd` on Rocky Linux and other RHEL 9 derivatives, and
+`systemd-timesyncd` on Debian. Without further configuration they use the
+public NTP pool of the distribution, for example `2.rocky.pool.ntp.org` or
+`debian.pool.ntp.org`, or the NTP servers advertised by DHCP. Keep the NTP
+client enabled and make sure the node can reach the public NTP servers on UDP
+port 123. If the network blocks them, configure the NTP client to use a local
+NTP server instead.
+
+To check the synchronization status, run:
+
+```
+timedatectl
+```
+
+The output must contain `System clock synchronized: yes` and
+`NTP service: active`.
+
 ## DNS configuration {#dns-reqs}
 
 To ensure network clients can connect to the node, its fully qualified domain name (FQDN) must resolve to a routable IP address via DNS. Register the FQDN with DNS record type A for IPv4 addresses and type AAAA for IPv6 addresses.
@@ -115,6 +140,7 @@ A NethServer 8 (NS8) node requires outbound network connectivity to a number of 
 | Purpose | Host name | Port | Protocol | Notes |
 |----|----|----|----|----|
 | Name resolution | \<Name server address\> | 53 | UDP/TCP | IP address of primary and, optionally, secondary DNS servers |
+| Time synchronization | \<NTP server address\> | 123 | UDP | Public NTP pool of the Linux distribution, or a local NTP server. See [Time synchronization](#time-sync) |
 | Cluster VPN and node communication | \<leader node address\> | 55820 | UDP | Inter-node VPN and cluster traffic |
 | Cluster-admin leader API | \<leader node address\> | 443 | HTTPS | Join a new worker to the cluster |
 | OS and NS8 repositories mirror resolution | mirrorlist.nethserver.org | 80 | HTTP | Used to resolve Rocky Linux and NS8 mirrors |
