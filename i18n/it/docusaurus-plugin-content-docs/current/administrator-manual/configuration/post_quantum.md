@@ -21,7 +21,8 @@ spiega cosa cambiare a mano.
 :::tip In breve
 
 - Mantieni aggiornati NethServer 8 e le sue applicazioni.
-- Sui nodi Rocky Linux 9, [cambia la crypto policy](#rocky-linux-9).
+- Sui nodi Rocky Linux 9 esistenti, [cambia la crypto policy](#rocky-linux-9).
+- Sui cluster esistenti, [aggiungi la chiave alla VPN del cluster](#cluster-vpn-existing-nodes).
 - Quando crei chiavi e certificati, usa RSA 4096 o ECDSA P-384.
 
 :::
@@ -50,10 +51,10 @@ ECDSA P-384. Evita ECDSA P-256, Ed25519, RSA 2048 e DSA.
 | Applicazioni che si collegano ad altri server, come i backup e imapsync | Sì, quando l'altro server lo supporta | Niente |
 | Chat: ejabberd (porte 5222, 5223, 5269, 5280, 5443) | Sì, quando il client o l'altro server lo supporta | Niente |
 | SSH e strumenti di sistema su Debian 13 | Sì | Niente |
-| SSH e strumenti di sistema su Rocky Linux 9 | No. Nuovi nodi: in arrivo | [Cambia la crypto policy](#rocky-linux-9) |
-| VPN del cluster: directory utenti, Redis, log e metriche tra i nodi | Non ancora | In arrivo: vedi [VPN del cluster](#cluster-vpn) |
+| SSH e strumenti di sistema su Rocky Linux 9 | Nuovi nodi: sì. Nodi esistenti: no | [Cambia la crypto policy](#rocky-linux-9) |
+| VPN del cluster: directory utenti, Redis, log e metriche tra i nodi | Nuovi nodi: sì. Nodi esistenti: no | [Aggiungi la chiave VPN](#cluster-vpn-existing-nodes) |
 | Samba Active Directory, LDAPS (porta 636) | No, e nessuna impostazione lo aggiunge | Usa un certificato RSA 4096 o ECDSA P-384 |
-| Connessioni di WebTop ad altri server | No | In arrivo: dentro il cluster usano la VPN o restano sul nodo |
+| Connessioni di WebTop ad altri server | No | Niente: dentro il cluster usano la VPN o restano sul nodo |
 
 ## SSH e strumenti di sistema su Rocky Linux 9 {#rocky-linux-9}
 
@@ -62,15 +63,14 @@ strumenti di sistema come `dnf`. La policy `DEFAULT` non ha lo scambio di
 chiavi post-quantistico, `DEFAULT:PQ` lo aggiunge. Le applicazioni girano in
 container e ignorano la policy.
 
-A breve l'installer imposterà `DEFAULT:PQ` sui nuovi nodi con policy `DEFAULT`
-o `LEGACY`, e non toccherà le altre policy, come `FUTURE` o `FIPS`. Fino ad
-allora, cambia anche i nuovi nodi con i comandi qui sotto.
+L'installer imposta `DEFAULT:PQ` sui nuovi nodi con policy `DEFAULT` o
+`LEGACY`, e non tocca le altre policy, come `FUTURE` o `FIPS`.
 
 `DEFAULT:PQ` rifiuta i cifrari CBC di SSH e lo scambio di chiavi SHA-1, che la
 policy `LEGACY` di alcune immagini cloud permette: aggiorna i client SSH molto
 vecchi. Le chiavi DSA e le chiavi RSA sotto i 2048 bit smettono di funzionare.
 
-Per cambiare un nodo, esegui come `root`:
+Per cambiare un nodo esistente, esegui come `root`:
 
 ```bash
 update-crypto-policies --set DEFAULT:PQ
@@ -94,10 +94,56 @@ systemctl reboot
 
 I nodi comunicano attraverso una VPN WireGuard, con il leader al centro.
 WireGuard non ha uno scambio di chiavi post-quantistico, ma una **chiave
-pre-condivisa** può proteggere il traffico registrato.
+pre-condivisa** protegge il traffico registrato.
 
-Il supporto per la chiave pre-condivisa sarà pronto a breve. Questa pagina
-spiegherà allora come attivarla sui nodi nuovi ed esistenti.
+Un nodo che [entra nel cluster](cluster.md#add-node) riceve la chiave in
+automatico. Prima di aggiungere un nodo o di
+[promuovere un nodo a leader](cluster.md#node-promotion-section), aggiorna il
+core del cluster.
+
+I nodi esistenti continuano a funzionare senza la chiave. Un nodo non può
+essere rimosso e aggiunto di nuovo, quindi attiva la chiave con il comando qui
+sotto.
+
+### Aggiungere la chiave ai nodi esistenti {#cluster-vpn-existing-nodes}
+
+Un solo comando sul leader attiva la chiave su tutti i nodi nello stesso
+momento: non serve procedere un worker alla volta.
+
+:::warning
+
+Prima di iniziare:
+
+- aggiorna il core di ogni nodo: vai in `Software Center`, apri il menu a tre
+  punti, seleziona `Core applications` e clicca su **Update core**;
+- ogni nodo deve essere acceso;
+- nessun nodo NethServer 7 deve essere collegato per una
+  [migrazione](../../tutorial/migration.md): non può usare la chiave e perde il
+  collegamento VPN. Completa prima la migrazione;
+- scegli un momento tranquillo: la VPN può fermarsi per qualche secondo.
+
+:::
+
+1.  Sul leader, esegui questo comando. Non stampa niente.
+
+    ```bash
+    runagent -m cluster python3 - <<'EOF'
+    import json, time, agent, cluster.vpn
+    rdb = agent.redis_connect(privileged=True)
+    cluster.vpn.ensure_psk(rdb)
+    for vpn_key in rdb.scan_iter('node/*/vpn'):
+        rdb.hset(vpn_key, 'psk', '1')
+    time.sleep(5)  # let the workers' Redis copies catch up
+    rdb.publish('cluster/event/vpn-changed', json.dumps({}))
+    EOF
+    ```
+
+2.  Aspetta circa 30 secondi, poi esegui `wg show wg0` sul leader. Elenca un
+    `peer` per ogni worker, con il suo indirizzo VPN in `allowed ips`, per
+    esempio `10.5.4.2/32`. Ogni peer deve mostrare `preshared key: (hidden)` e
+    un `latest handshake` di pochi secondi fa.
+
+La chiave resta dopo un riavvio.
 
 ## Verificare lo scambio di chiavi {#check-key-exchange}
 
