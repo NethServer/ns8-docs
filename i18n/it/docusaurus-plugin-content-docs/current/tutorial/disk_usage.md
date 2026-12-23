@@ -33,6 +33,8 @@ I dati delle applicazioni includono:
 
 Tuttavia, quando NS8 esegue più applicazioni, l'utilizzo del disco aumenta rapidamente e potresti **esaurire lo spazio**. Se lo spazio disponibile diminuisce, valuta l'espansione del filesystem con i metodi descritti nelle sezioni seguenti.
 
+Anche i log di sistema possono occupare molto spazio. Puoi ridurne il periodo di conservazione, ma lo spazio non si libera subito: vedi [Liberare spazio su disco riducendo la conservazione dei log](../administrator-manual/configuration/log_server.md#log-retention-disk-space).
+
 ## Espandere il filesystem con strumenti esterni
 
 Come approccio generale, per espandere un filesystem devi prima ingrandire il dispositivo su cui è montato.

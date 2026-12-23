@@ -81,6 +81,34 @@ Accedi alla pagina `Settings`, fai clic sulla scheda System logs e poi sul menu 
 
 La conservazione dei log si riferisce all'età massima dei record di log archiviati. I record più vecchi del periodo di conservazione vengono automaticamente eliminati. Per impostazione predefinita, i System logs hanno un periodo di conservazione di 365 giorni, ma questo può essere personalizzato a piacere. Per conformarsi alle normative comuni e alle migliori pratiche, si consiglia un periodo di conservazione di 200 giorni o più.
 
+### Liberare spazio su disco riducendo la conservazione dei log {#log-retention-disk-space}
+
+Dopo aver ridotto la conservazione dei log, **lo spazio su disco inizia a liberarsi dopo circa 40 minuti**, non subito. Se i log da rimuovere sono molti, l'attesa è più lunga e lo spazio si libera gradualmente.
+
+Il ritardo ha queste cause:
+
+1.  Il salvataggio del nuovo periodo di conservazione riavvia Loki, che attende 10 minuti prima di elaborare i log archiviati.
+2.  Loki cerca i log scaduti, un giorno di log alla volta. La durata dipende dalla quantità di log e dalla velocità del disco.
+3.  I log scaduti vengono eliminati 30 minuti dopo che Loki li ha trovati.
+
+Per controllare l'avanzamento, esegui questo comando sul nodo in cui è installato Loki e ripetilo dopo qualche minuto. Sostituisci `loki1` con il nome della tua istanza Loki:
+
+    du -sh /home/loki1/.local/share/containers/storage/volumes/loki-server-data
+
+Durante l'attesa:
+
+- Non riavviare Loki o il nodo: l'attesa di 10 minuti ricomincia da capo.
+- Non eliminare a mano i file dal volume di Loki: le ricerche nei log potrebbero fallire.
+
+:::warning
+I log più vecchi del nuovo periodo di conservazione vengono eliminati definitivamente. Prima di ridurre la conservazione, verifica se devi mantenerli, ad esempio per rispettare le normative.
+:::
+
+Se il disco è già pieno, non affidarti solo alla conservazione dei log: anche Loki ha bisogno di un po' di spazio libero per elaborare i log archiviati. Libera prima dello spazio in un altro modo:
+
+- Se non ti servono più i log di un'[istanza Loki inattiva](#inactive-loki-section), disinstallala. Il suo spazio si libera appena la rimozione è completata.
+- Espandi il disco, o sposta i dati su un altro disco, come spiegato in [Utilizzo del disco](../../tutorial/disk_usage.md).
+
 ### Istanze Loki inattive {#inactive-loki-section}
 
 In un cluster NS8, le istanze Loki sono gestite automaticamente. Solo una istanza Loki è configurata come *attiva* e riceve i flussi di log dalle applicazioni. Le altre istanze sono *inattive*: possono essere utilizzate solo per ricerche nei log.
