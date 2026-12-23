@@ -33,6 +33,8 @@ It is always advisable to **plan in advance where user data is stored**. To deci
 
 However, when NS8 runs multiple applications, disk usage increases rapidly, and you may **run out of space**. If disk space runs low, consider expanding the filesystem using the methods described in the following sections.
 
+System logs can also take up a lot of space. You can reduce their retention period, but the space is not freed immediately: see [Free disk space by reducing log retention](../administrator-manual/configuration/log_server.md#log-retention-disk-space).
+
 ## Expand the filesystem with external tools
 
 As a general approach, to expand a filesystem, you have to grow the device where it is mounted first.

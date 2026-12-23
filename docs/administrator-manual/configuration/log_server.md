@@ -81,6 +81,34 @@ Navigate to the `Settings` page, click on the System logs card and then on the t
 
 Log retention refers to the maximum age of stored log records. Records older than the retention period are automatically purged. By default, System logs have a retention period of 365 days, but this can be customized to any desired duration. For compliance with common regulations and best practices, a recommended retention period is 200 days or longer.
 
+### Free disk space by reducing log retention {#log-retention-disk-space}
+
+After you reduce the log retention, **disk space starts to be freed after about 40 minutes**, not immediately. If there are many logs to remove, the wait is longer and the space is freed gradually.
+
+The delay has these causes:
+
+1.  Saving the new retention restarts Loki, which waits 10 minutes before it processes the stored logs.
+2.  Loki looks for the expired logs, one day of logs at a time. The duration depends on the amount of logs and on the disk speed.
+3.  Expired logs are deleted 30 minutes after Loki finds them.
+
+To check the progress, run this command on the node where Loki is installed, and repeat it after some minutes. Replace `loki1` with your Loki instance name:
+
+    du -sh /home/loki1/.local/share/containers/storage/volumes/loki-server-data
+
+While you wait:
+
+- Do not restart Loki or the node: the 10-minute wait starts again.
+- Do not delete files from the Loki volume by hand: log searches may fail.
+
+:::warning
+Logs older than the new retention period are deleted permanently. Before you reduce the retention, check if you must keep them, for example to comply with regulations.
+:::
+
+If the disk is already full, do not rely on log retention alone: Loki itself needs some free space to process the stored logs. Free some space in another way first:
+
+- If you no longer need the logs of an [inactive Loki instance](#inactive-loki-section), uninstall it. Its space is freed as soon as the removal completes.
+- Expand the disk, or move data to another one, as explained in [Disk usage](../../tutorial/disk_usage.md).
+
 ### Inactive Loki instances {#inactive-loki-section}
 
 In a NS8 cluster, Loki instances are managed automatically. Only one Loki instance is configured as *active* and receives log streams from applications. Other instances are *inactive*: they can only be used for log searches.
